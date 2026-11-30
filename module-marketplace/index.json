@@ -1,8 +1,171 @@
 {
   "version": "1.0.0",
-  "updated": "2026-11-14",
-  "updatedAt": "2026-11-14T20:17:53Z",
+  "updated": "2026-11-30",
+  "updatedAt": "2026-11-30T09:44:13Z",
   "modules": [
+    {
+      "id": "ai-moderation",
+      "name": "AI Moderation",
+      "description": "Reviews what waits in the moderation queue with an AI model and leaves anything it is not sure of to a person",
+      "i18n": {
+        "az": {
+          "name": "Süni intellekt moderasiyası",
+          "description": "Moderasiya növbəsində gözləyənləri süni intellekt modeli ilə yoxlayır, əmin olmadığı hər şeyi insana buraxır."
+        },
+        "de": {
+          "name": "KI-Moderation",
+          "description": "Prüft, was in der Moderationswarteschlange wartet, mit einem KI-Modell und überlässt alles, worin es unsicher ist, einer Person."
+        },
+        "es": {
+          "name": "Moderación con IA",
+          "description": "Revisa con un modelo de IA lo que espera en la cola de moderación y deja a una persona todo aquello de lo que no está seguro."
+        },
+        "et": {
+          "name": "Tehisintellekti modereerimine",
+          "description": "Vaatab tehisintellekti mudeliga üle, mis modereerimisjärjekorras ootab, ja jätab kõik, milles see kindel pole, inimesele."
+        },
+        "fr": {
+          "name": "Modération par IA",
+          "description": "Examine avec un modèle d'IA ce qui attend dans la file de modération et laisse à une personne tout ce dont il n'est pas sûr."
+        },
+        "it": {
+          "name": "Moderazione IA",
+          "description": "Esamina con un modello di IA ciò che attende nella coda di moderazione e lascia a una persona tutto ciò di cui non è sicuro."
+        },
+        "pl": {
+          "name": "Moderacja AI",
+          "description": "Sprawdza modelem AI to, co czeka w kolejce moderacji, i zostawia człowiekowi wszystko, czego nie jest pewien."
+        },
+        "pt": {
+          "name": "Moderação com IA",
+          "description": "Revê com um modelo de IA o que espera na fila de moderação e deixa a uma pessoa tudo aquilo de que não tem certeza."
+        },
+        "ru": {
+          "name": "ИИ-модерация",
+          "description": "Проверяет с помощью модели ИИ то, что ждёт в очереди модерации, и оставляет человеку всё, в чём не уверена."
+        },
+        "tr": {
+          "name": "AI Moderasyon",
+          "description": "Moderasyon kuyruğunda bekleyenleri bir AI modeliyle inceler, emin olmadığı her şeyi bir insana bırakır."
+        },
+        "zh": {
+          "name": "AI 审核",
+          "description": "用 AI 模型审核审核队列中等待的内容，并将它不确定的内容留给人工处理。"
+        }
+      },
+      "version": "1.0.0",
+      "coreVersion": "^5.43.0",
+      "author": "Blysis",
+      "icon": "Bot",
+      "category": "community",
+      "verified": true,
+      "updatedAt": "2026-11-14T15:13:20Z",
+      "screenshots": [],
+      "tags": [
+        "community"
+      ],
+      "zip": "ai-moderation.zip",
+      "dependencies": [],
+      "conflicts": [],
+      "hooks": {
+        "emits": [],
+        "listens": []
+      },
+      "stats": {
+        "publicRoutes": 0,
+        "adminRoutes": 3,
+        "apiRoutes": 5,
+        "widgets": 0
+      }
+    },
+    {
+      "id": "ai-support",
+      "name": "AI Support",
+      "description": "Drafts answers to support tickets with an AI model, and answers on its own only where you allow it and it is sure",
+      "i18n": {
+        "az": {
+          "name": "AI Dəstək",
+          "description": "Dəstək biletlərinə AI modeli ilə cavab qaralaması hazırlayır, özü isə yalnız icazə verdiyiniz yerdə və əmin olduqda cavab verir."
+        },
+        "de": {
+          "name": "KI-Support",
+          "description": "Entwirft mit einem KI-Modell Antworten auf Support-Tickets und antwortet nur dort selbst, wo Sie es erlauben und es sich sicher ist."
+        },
+        "es": {
+          "name": "Soporte con IA",
+          "description": "Redacta respuestas a los tickets de soporte con un modelo de IA y solo responde por sí mismo donde lo permites y cuando está seguro."
+        },
+        "et": {
+          "name": "AI-tugi",
+          "description": "Koostab AI mudeliga tugipiletitele vastuste mustandeid ja vastab ise ainult seal, kus sa lubad, ja siis, kui on kindel."
+        },
+        "fr": {
+          "name": "Support IA",
+          "description": "Rédige des réponses aux tickets de support avec un modèle d'IA et ne répond lui-même que là où vous l'autorisez et quand il est sûr."
+        },
+        "it": {
+          "name": "Supporto IA",
+          "description": "Prepara bozze di risposta ai ticket di supporto con un modello di IA e risponde da solo solo dove lo consenti e quando è sicuro."
+        },
+        "pl": {
+          "name": "Wsparcie AI",
+          "description": "Przygotowuje modelem AI szkice odpowiedzi na zgłoszenia i odpowiada sam tylko tam, gdzie na to pozwolisz, i gdy jest pewny."
+        },
+        "pt": {
+          "name": "Suporte com IA",
+          "description": "Prepara rascunhos de resposta aos tickets de suporte com um modelo de IA e só responde sozinho onde permitir e quando tem certeza."
+        },
+        "ru": {
+          "name": "ИИ-поддержка",
+          "description": "Готовит черновики ответов на обращения с помощью ИИ-модели и отвечает сам только там, где вы разрешили, и когда уверен."
+        },
+        "tr": {
+          "name": "AI Destek",
+          "description": "Destek biletlerine bir AI modeliyle yanıt taslağı hazırlar; yalnızca izin verdiğiniz yerde ve emin olduğunda kendisi yanıtlar."
+        },
+        "zh": {
+          "name": "AI 客服",
+          "description": "用 AI 模型为客服工单起草回复，只在你允许的地方且有把握时才自行回复。"
+        }
+      },
+      "version": "1.0.0",
+      "coreVersion": "^5.43.0",
+      "author": "Blysis",
+      "icon": "Bot",
+      "category": "management",
+      "verified": true,
+      "updatedAt": "2026-11-14T17:31:20Z",
+      "screenshots": [],
+      "tags": [
+        "management"
+      ],
+      "zip": "ai-support.zip",
+      "dependencies": [
+        "tickets@^1.12.0"
+      ],
+      "conflicts": [],
+      "hooks": {
+        "emits": [
+          "tickets.thread.read",
+          "tickets.reply.post",
+          "tickets.ticket.classify",
+          "tickets.departments.list",
+          "tickets.priorities.list",
+          "support.knowledge",
+          "support.sources"
+        ],
+        "listens": [
+          "tickets.ticket.opened",
+          "tickets.ticket.replied"
+        ]
+      },
+      "stats": {
+        "publicRoutes": 0,
+        "adminRoutes": 2,
+        "apiRoutes": 4,
+        "widgets": 0
+      }
+    },
     {
       "id": "announcements",
       "name": "Announcements",
@@ -54,7 +217,7 @@
         }
       },
       "version": "1.4.0",
-      "coreVersion": "^5.34.0",
+      "coreVersion": "^5.37.0",
       "author": "Blysis",
       "icon": "Megaphone",
       "category": "management",
@@ -79,6 +242,81 @@
         "publicRoutes": 0,
         "adminRoutes": 1,
         "apiRoutes": 3,
+        "widgets": 0
+      }
+    },
+    {
+      "id": "anthropic-provider",
+      "name": "Claude (Anthropic) AI Provider",
+      "description": "Answers this site's AI calls with Claude models through the Anthropic API",
+      "i18n": {
+        "az": {
+          "name": "Claude (Anthropic) süni intellekt provayderi",
+          "description": "Bu saytın süni intellekt çağırışlarını Claude modelləri ilə cavablandırır."
+        },
+        "de": {
+          "name": "Claude (Anthropic) KI-Anbieter",
+          "description": "Beantwortet die KI-Aufrufe dieser Seite mit Claude-Modellen."
+        },
+        "es": {
+          "name": "Proveedor de IA Claude (Anthropic)",
+          "description": "Responde a las llamadas de IA de este sitio con modelos Claude."
+        },
+        "et": {
+          "name": "Claude (Anthropic) tehisintellekti teenusepakkuja",
+          "description": "Vastab selle saidi tehisintellekti päringutele, kasutades Claude'i mudeleid."
+        },
+        "fr": {
+          "name": "Fournisseur d’IA Claude (Anthropic)",
+          "description": "Répond aux appels d’IA de ce site avec les modèles Claude."
+        },
+        "it": {
+          "name": "Provider IA Claude (Anthropic)",
+          "description": "Risponde alle chiamate IA di questo sito con i modelli Claude."
+        },
+        "pl": {
+          "name": "Dostawca AI Claude (Anthropic)",
+          "description": "Odpowiada na wywołania AI tej strony za pomocą modeli Claude."
+        },
+        "pt": {
+          "name": "Provedor de IA Claude (Anthropic)",
+          "description": "Responde às chamadas de IA deste site com modelos Claude."
+        },
+        "ru": {
+          "name": "ИИ-провайдер Claude (Anthropic)",
+          "description": "Отвечает на ИИ-запросы сайта с помощью моделей Claude."
+        },
+        "tr": {
+          "name": "Claude (Anthropic) Yapay Zekâ Sağlayıcısı",
+          "description": "Bu sitenin yapay zekâ çağrılarını Claude modelleri ile yanıtlar."
+        },
+        "zh": {
+          "name": "Claude (Anthropic) AI 服务商",
+          "description": "使用 Claude 模型 回答本站的 AI 调用。"
+        }
+      },
+      "version": "1.0.0",
+      "coreVersion": "^5.41.0",
+      "author": "Blysis",
+      "icon": "Bot",
+      "category": "integration",
+      "verified": true,
+      "updatedAt": "2026-11-14T10:02:55Z",
+      "screenshots": [],
+      "tags": [
+        "integration"
+      ],
+      "zip": "anthropic-provider.zip",
+      "dependencies": [],
+      "conflicts": [],
+      "hooks": {
+        "emits": [],
+        "listens": []
+      },
+      "stats": {
+        "publicRoutes": 0,
+        "adminRoutes": 1,
+        "apiRoutes": 1,
         "widgets": 0
       }
     },
@@ -365,13 +603,13 @@
           "description": "新闻与公告系统"
         }
       },
-      "version": "1.16.0",
-      "coreVersion": "^5.34.0",
+      "version": "1.16.2",
+      "coreVersion": "^5.44.0",
       "author": "Blysis",
       "icon": "Newspaper",
       "category": "community",
       "verified": true,
-      "updatedAt": "2026-11-13T18:44:47Z",
+      "updatedAt": "2026-11-23T13:48:25Z",
       "screenshots": [],
       "tags": [
         "community"
@@ -449,13 +687,13 @@
           "description": "版本说明与更新历史"
         }
       },
-      "version": "1.13.0",
+      "version": "1.14.0",
       "coreVersion": "^5.34.0",
       "author": "Blysis",
       "icon": "History",
       "category": "community",
       "verified": true,
-      "updatedAt": "2026-11-14T20:17:53Z",
+      "updatedAt": "2026-11-30T09:44:13Z",
       "screenshots": [],
       "tags": [
         "community"
@@ -1085,13 +1323,13 @@
           "description": "为用户提供的虚拟货币钱包"
         }
       },
-      "version": "1.16.1",
-      "coreVersion": "^5.39.0",
+      "version": "1.17.0",
+      "coreVersion": "^5.42.0",
       "author": "Blysis",
       "icon": "Coins",
       "category": "commerce",
       "verified": true,
-      "updatedAt": "2026-11-14T20:17:53Z",
+      "updatedAt": "2026-11-30T09:44:13Z",
       "screenshots": [],
       "tags": [
         "commerce"
@@ -1402,13 +1640,13 @@
           "description": "带提交记录的动态表单构建器"
         }
       },
-      "version": "1.9.1",
-      "coreVersion": "^5.34.0",
+      "version": "1.10.0",
+      "coreVersion": "^5.37.0",
       "author": "Blysis",
       "icon": "FileEdit",
       "category": "content",
       "verified": true,
-      "updatedAt": "2026-11-14T20:17:53Z",
+      "updatedAt": "2026-11-30T09:44:13Z",
       "screenshots": [],
       "tags": [
         "content"
@@ -1484,7 +1722,7 @@
         }
       },
       "version": "1.7.2",
-      "coreVersion": "^5.34.0",
+      "coreVersion": "^5.38.0",
       "author": "Blysis",
       "icon": "FileText",
       "category": "content",
@@ -1639,7 +1877,7 @@
       "icon": "MessageSquare",
       "category": "integration",
       "verified": true,
-      "updatedAt": "2026-11-14T20:17:53Z",
+      "updatedAt": "2026-11-30T09:44:13Z",
       "screenshots": [],
       "tags": [
         "integration"
@@ -1793,13 +2031,13 @@
           "description": "文件库：版本发布、指南以及其他值得分享的内容"
         }
       },
-      "version": "1.8.0",
+      "version": "1.8.1",
       "coreVersion": "^5.34.0",
       "author": "Blysis",
       "icon": "Download",
       "category": "content",
       "verified": true,
-      "updatedAt": "2026-11-12T16:58:56Z",
+      "updatedAt": "2026-11-23T14:50:29Z",
       "screenshots": [],
       "tags": [
         "content"
@@ -2245,13 +2483,13 @@
           "description": "带分类、主题和回复的社区讨论论坛"
         }
       },
-      "version": "1.18.0",
-      "coreVersion": "^5.34.0",
+      "version": "1.18.1",
+      "coreVersion": "^5.39.0",
       "author": "Blysis Team",
       "icon": "MessageSquare",
       "category": "community",
       "verified": true,
-      "updatedAt": "2026-11-13T18:44:47Z",
+      "updatedAt": "2026-11-23T15:11:02Z",
       "screenshots": [],
       "tags": [
         "community"
@@ -2656,13 +2894,13 @@
           "description": "带分类和可搜索文章的知识库"
         }
       },
-      "version": "1.12.0",
+      "version": "1.13.0",
       "coreVersion": "^5.34.0",
       "author": "Blysis Team",
       "icon": "HelpCircle",
       "category": "management",
       "verified": true,
-      "updatedAt": "2026-11-12T16:58:56Z",
+      "updatedAt": "2026-11-14T17:31:20Z",
       "screenshots": [],
       "tags": [
         "management"
@@ -2674,7 +2912,10 @@
         "emits": [
           "helpcenter.article.created"
         ],
-        "listens": []
+        "listens": [
+          "support.knowledge",
+          "support.sources"
+        ]
       },
       "stats": {
         "publicRoutes": 3,
@@ -2733,13 +2974,13 @@
           "description": "带铃铛图标的站内通知系统"
         }
       },
-      "version": "1.7.0",
-      "coreVersion": "^5.26.0",
+      "version": "1.8.2",
+      "coreVersion": "^5.39.0",
       "author": "Blysis",
       "icon": "Bell",
       "category": "community",
       "verified": true,
-      "updatedAt": "2026-11-14T20:17:53Z",
+      "updatedAt": "2026-11-14T17:31:20Z",
       "screenshots": [],
       "tags": [
         "community"
@@ -2756,7 +2997,8 @@
           "wheel.prize.won",
           "referral.referral.used",
           "tickets.ticket.replied",
-          "forum.post.created"
+          "forum.post.created",
+          "moderation.item.rejected"
         ]
       },
       "stats": {
@@ -3510,7 +3752,7 @@
         }
       },
       "version": "1.9.0",
-      "coreVersion": "^5.33.0",
+      "coreVersion": "^5.34.0",
       "author": "Blysis",
       "icon": "Users",
       "category": "gaming",
@@ -3831,7 +4073,7 @@
         }
       },
       "version": "1.0.0",
-      "coreVersion": "^5.33.0",
+      "coreVersion": "^5.35.0",
       "author": "MrMirhan",
       "icon": "UserRound",
       "category": "integration",
@@ -4335,6 +4577,156 @@
           "payment.providers",
           "payment.session"
         ]
+      },
+      "stats": {
+        "publicRoutes": 0,
+        "adminRoutes": 1,
+        "apiRoutes": 1,
+        "widgets": 0
+      }
+    },
+    {
+      "id": "openai-provider",
+      "name": "OpenAI AI Provider",
+      "description": "Answers this site's AI calls with OpenAI models through the OpenAI API",
+      "i18n": {
+        "az": {
+          "name": "OpenAI süni intellekt provayderi",
+          "description": "Bu saytın süni intellekt çağırışlarını OpenAI modelləri ilə cavablandırır."
+        },
+        "de": {
+          "name": "OpenAI KI-Anbieter",
+          "description": "Beantwortet die KI-Aufrufe dieser Seite mit OpenAI-Modellen."
+        },
+        "es": {
+          "name": "Proveedor de IA OpenAI",
+          "description": "Responde a las llamadas de IA de este sitio con modelos de OpenAI."
+        },
+        "et": {
+          "name": "OpenAI tehisintellekti teenusepakkuja",
+          "description": "Vastab selle saidi tehisintellekti päringutele, kasutades OpenAI mudeleid."
+        },
+        "fr": {
+          "name": "Fournisseur d’IA OpenAI",
+          "description": "Répond aux appels d’IA de ce site avec les modèles OpenAI."
+        },
+        "it": {
+          "name": "Provider IA OpenAI",
+          "description": "Risponde alle chiamate IA di questo sito con i modelli OpenAI."
+        },
+        "pl": {
+          "name": "Dostawca AI OpenAI",
+          "description": "Odpowiada na wywołania AI tej strony za pomocą modeli OpenAI."
+        },
+        "pt": {
+          "name": "Provedor de IA OpenAI",
+          "description": "Responde às chamadas de IA deste site com modelos da OpenAI."
+        },
+        "ru": {
+          "name": "ИИ-провайдер OpenAI",
+          "description": "Отвечает на ИИ-запросы сайта с помощью моделей OpenAI."
+        },
+        "tr": {
+          "name": "OpenAI Yapay Zekâ Sağlayıcısı",
+          "description": "Bu sitenin yapay zekâ çağrılarını OpenAI modelleri ile yanıtlar."
+        },
+        "zh": {
+          "name": "OpenAI AI 服务商",
+          "description": "使用 OpenAI 模型 回答本站的 AI 调用。"
+        }
+      },
+      "version": "1.0.0",
+      "coreVersion": "^5.41.0",
+      "author": "Blysis",
+      "icon": "Bot",
+      "category": "integration",
+      "verified": true,
+      "updatedAt": "2026-11-14T10:02:55Z",
+      "screenshots": [],
+      "tags": [
+        "integration"
+      ],
+      "zip": "openai-provider.zip",
+      "dependencies": [],
+      "conflicts": [],
+      "hooks": {
+        "emits": [],
+        "listens": []
+      },
+      "stats": {
+        "publicRoutes": 0,
+        "adminRoutes": 1,
+        "apiRoutes": 1,
+        "widgets": 0
+      }
+    },
+    {
+      "id": "openrouter-provider",
+      "name": "OpenRouter AI Provider",
+      "description": "Answers this site's AI calls with any model OpenRouter offers",
+      "i18n": {
+        "az": {
+          "name": "OpenRouter süni intellekt provayderi",
+          "description": "Bu saytın süni intellekt çağırışlarını OpenRouter-in təklif etdiyi istənilən model ilə cavablandırır."
+        },
+        "de": {
+          "name": "OpenRouter KI-Anbieter",
+          "description": "Beantwortet die KI-Aufrufe dieser Seite mit jedem Modell, das OpenRouter anbietet."
+        },
+        "es": {
+          "name": "Proveedor de IA OpenRouter",
+          "description": "Responde a las llamadas de IA de este sitio con cualquier modelo que ofrezca OpenRouter."
+        },
+        "et": {
+          "name": "OpenRouter tehisintellekti teenusepakkuja",
+          "description": "Vastab selle saidi tehisintellekti päringutele, kasutades mis tahes OpenRouteri pakutavat mudelit."
+        },
+        "fr": {
+          "name": "Fournisseur d’IA OpenRouter",
+          "description": "Répond aux appels d’IA de ce site avec n’importe quel modèle proposé par OpenRouter."
+        },
+        "it": {
+          "name": "Provider IA OpenRouter",
+          "description": "Risponde alle chiamate IA di questo sito con qualsiasi modello offerto da OpenRouter."
+        },
+        "pl": {
+          "name": "Dostawca AI OpenRouter",
+          "description": "Odpowiada na wywołania AI tej strony za pomocą dowolnego modelu z OpenRouter."
+        },
+        "pt": {
+          "name": "Provedor de IA OpenRouter",
+          "description": "Responde às chamadas de IA deste site com qualquer modelo oferecido pelo OpenRouter."
+        },
+        "ru": {
+          "name": "ИИ-провайдер OpenRouter",
+          "description": "Отвечает на ИИ-запросы сайта с помощью любой модели из OpenRouter."
+        },
+        "tr": {
+          "name": "OpenRouter Yapay Zekâ Sağlayıcısı",
+          "description": "Bu sitenin yapay zekâ çağrılarını OpenRouter'ın sunduğu herhangi bir model ile yanıtlar."
+        },
+        "zh": {
+          "name": "OpenRouter AI 服务商",
+          "description": "使用 OpenRouter 提供的任意模型 回答本站的 AI 调用。"
+        }
+      },
+      "version": "1.0.0",
+      "coreVersion": "^5.41.0",
+      "author": "Blysis",
+      "icon": "Bot",
+      "category": "integration",
+      "verified": true,
+      "updatedAt": "2026-11-14T10:02:55Z",
+      "screenshots": [],
+      "tags": [
+        "integration"
+      ],
+      "zip": "openrouter-provider.zip",
+      "dependencies": [],
+      "conflicts": [],
+      "hooks": {
+        "emits": [],
+        "listens": []
       },
       "stats": {
         "publicRoutes": 0,
@@ -4963,7 +5355,7 @@
         }
       },
       "version": "1.5.0",
-      "coreVersion": "^5.34.0",
+      "coreVersion": "^5.37.0",
       "author": "Blysis",
       "icon": "Bell",
       "category": "management",
@@ -5362,7 +5754,7 @@
       "icon": "UserPlus",
       "category": "community",
       "verified": true,
-      "updatedAt": "2026-11-14T20:17:53Z",
+      "updatedAt": "2026-11-30T09:44:13Z",
       "screenshots": [],
       "tags": [
         "community"
@@ -5669,13 +6061,13 @@
           "description": "游戏服务器管理、RCON 和状态监控"
         }
       },
-      "version": "1.12.0",
+      "version": "1.12.1",
       "coreVersion": "^5.34.0",
       "author": "Blysis",
       "icon": "Server",
       "category": "gaming",
       "verified": true,
-      "updatedAt": "2026-11-12T16:58:56Z",
+      "updatedAt": "2026-11-23T12:32:21Z",
       "screenshots": [],
       "tags": [
         "gaming"
@@ -6049,13 +6441,13 @@
           "description": "运营这里的人，以及管理他们的界面。"
         }
       },
-      "version": "1.9.0",
-      "coreVersion": "^5.34.0",
+      "version": "1.8.0",
+      "coreVersion": "^5.37.0",
       "author": "Blysis",
       "icon": "Users",
       "category": "management",
       "verified": true,
-      "updatedAt": "2026-11-14T20:17:53Z",
+      "updatedAt": "2026-11-12T16:58:56Z",
       "screenshots": [],
       "tags": [
         "management"
@@ -6199,13 +6591,13 @@
           "description": "完整的电商功能，包括商品、分类、购物车和订单"
         }
       },
-      "version": "2.66.0",
-      "coreVersion": "^5.37.0",
+      "version": "2.67.0",
+      "coreVersion": "^5.44.0",
       "author": "Blysis Team",
       "icon": "ShoppingBag",
       "category": "commerce",
       "verified": true,
-      "updatedAt": "2026-11-14T20:17:53Z",
+      "updatedAt": "2026-11-30T09:44:13Z",
       "screenshots": [],
       "tags": [
         "commerce"
@@ -6408,13 +6800,13 @@
           "description": "带投票功能的社区功能建议"
         }
       },
-      "version": "1.10.0",
-      "coreVersion": "^5.30.0",
+      "version": "1.11.0",
+      "coreVersion": "^5.39.0",
       "author": "Blysis",
       "icon": "MessageSquare",
       "category": "community",
       "verified": true,
-      "updatedAt": "2026-11-14T20:17:53Z",
+      "updatedAt": "2026-11-13T18:44:47Z",
       "screenshots": [],
       "tags": [
         "community"
@@ -6648,12 +7040,12 @@
         }
       },
       "version": "1.12.0",
-      "coreVersion": "^5.34.0",
+      "coreVersion": "^5.37.0",
       "author": "Blysis Team",
       "icon": "Ticket",
       "category": "management",
       "verified": true,
-      "updatedAt": "2026-11-14T20:17:53Z",
+      "updatedAt": "2026-11-14T17:31:20Z",
       "screenshots": [],
       "tags": [
         "management"
@@ -6666,14 +7058,23 @@
           "tickets.ticket.closed",
           "tickets.ticket.opened",
           "tickets.ticket.replied",
-          "tickets.ticket.updated"
+          "tickets.ticket.updated",
+          "tickets.ticket.handedOff"
         ],
-        "listens": []
+        "listens": [
+          "tickets.thread.read",
+          "tickets.reply.post",
+          "tickets.ticket.classify",
+          "tickets.departments.list",
+          "tickets.priorities.list",
+          "support.knowledge",
+          "support.sources"
+        ]
       },
       "stats": {
         "publicRoutes": 3,
         "adminRoutes": 5,
-        "apiRoutes": 8,
+        "apiRoutes": 9,
         "widgets": 0
       }
     },
@@ -7342,13 +7743,13 @@
           "description": "可配置奖品和冷却时间的转动赢奖游戏"
         }
       },
-      "version": "1.12.2",
-      "coreVersion": "^5.34.0",
+      "version": "1.13.0",
+      "coreVersion": "^5.37.0",
       "author": "Blysis",
       "icon": "Dices",
       "category": "commerce",
       "verified": true,
-      "updatedAt": "2026-11-14T20:17:53Z",
+      "updatedAt": "2026-11-30T09:44:13Z",
       "screenshots": [],
       "tags": [
         "commerce"

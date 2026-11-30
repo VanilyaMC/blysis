@@ -2,8 +2,8 @@
   "id": "in-app-notifications",
   "name": "In-App Notifications",
   "description": "In-app notification system with bell icon",
-  "version": "1.7.0",
-  "coreVersion": "^5.26.0",
+  "version": "1.8.2",
+  "coreVersion": "^5.39.0",
   "category": "community",
   "author": "Blysis",
   "icon": "Bell",
@@ -65,7 +65,11 @@
         "notif_ticketRepliedTitle": "New reply on your ticket",
         "notif_ticketRepliedMessage": "Support replied to \"{subject}\".",
         "notif_forumReplyTitle": "New reply on your topic",
-        "notif_forumReplyMessage": "Someone replied to \"{title}\"."
+        "notif_forumReplyMessage": "Someone replied to \"{title}\".",
+        "notif_moderationRejectedTitle": "Your post was not published",
+        "notif_moderationRejectedMessage": "It was rejected. Open it to see why.",
+        "notif_ticketAssistantTitle": "The assistant answered your ticket",
+        "notif_ticketAssistantMessage": "An AI assistant replied to \"{subject}\". You can ask for a person there."
       },
       "pageTitles": {
         "notifications": "Notifications"
@@ -76,6 +80,9 @@
       },
       "pageDescriptions": {
         "notifications": "See every notification you have been sent, mark them as read and open the page each one points to."
+      },
+      "profile": {
+        "notificationType_moderation_item_rejected": "Your Post Was Rejected"
       }
     },
     "tr": {
@@ -112,7 +119,11 @@
         "notif_ticketRepliedTitle": "Destek talebine yanıt geldi",
         "notif_ticketRepliedMessage": "Destek ekibi \"{subject}\" talebine yanıt verdi.",
         "notif_forumReplyTitle": "Konuna yanıt geldi",
-        "notif_forumReplyMessage": "Birisi \"{title}\" konusuna yanıt verdi."
+        "notif_forumReplyMessage": "Birisi \"{title}\" konusuna yanıt verdi.",
+        "notif_moderationRejectedTitle": "Gönderin yayınlanmadı",
+        "notif_moderationRejectedMessage": "Gönderin reddedildi. Sebebini görmek için aç.",
+        "notif_ticketAssistantTitle": "Asistan talebinize yanıt verdi",
+        "notif_ticketAssistantMessage": "Bir AI asistan \"{subject}\" talebine yanıt verdi. Orada personele aktarabilirsiniz."
       },
       "pageTitles": {
         "notifications": "Bildirimler"
@@ -123,6 +134,9 @@
       },
       "pageDescriptions": {
         "notifications": "Size gönderilen tüm bildirimleri görün, okundu olarak işaretleyin ve her birinin işaret ettiği sayfayı açın."
+      },
+      "profile": {
+        "notificationType_moderation_item_rejected": "Gönderiniz Reddedildi"
       }
     },
     "az": {
@@ -159,7 +173,11 @@
         "notif_ticketRepliedTitle": "Sorğunuza yeni cavab",
         "notif_ticketRepliedMessage": "Dəstək «{subject}» sorğusuna cavab verdi.",
         "notif_forumReplyTitle": "Mövzunuza yeni cavab",
-        "notif_forumReplyMessage": "Kimsə «{title}» mövzusuna cavab yazdı."
+        "notif_forumReplyMessage": "Kimsə «{title}» mövzusuna cavab yazdı.",
+        "notif_moderationRejectedTitle": "Paylaşımın dərc edilmədi",
+        "notif_moderationRejectedMessage": "O, rədd edildi. Səbəbini görmək üçün aç.",
+        "notif_ticketAssistantTitle": "Köməkçi sorğunuza cavab verdi",
+        "notif_ticketAssistantMessage": "AI köməkçi «{subject}» sorğusuna cavab verdi. Orada insanla danışmağı istəyə bilərsiniz."
       },
       "pageTitles": {
         "notifications": "Bildirişlər"
@@ -170,6 +188,9 @@
       },
       "pageDescriptions": {
         "notifications": "Sizə göndərilmiş bütün bildirişlərə baxın, onları oxunmuş kimi işarələyin və hər birinin göstərdiyi səhifəni açın."
+      },
+      "profile": {
+        "notificationType_moderation_item_rejected": "Paylaşımlarından biri rədd edildi"
       }
     },
     "de": {
@@ -206,7 +227,11 @@
         "notif_ticketRepliedTitle": "Neue Antwort auf dein Ticket",
         "notif_ticketRepliedMessage": "Der Support hat auf „{subject}“ geantwortet.",
         "notif_forumReplyTitle": "Neue Antwort in deinem Thema",
-        "notif_forumReplyMessage": "Jemand hat auf „{title}“ geantwortet."
+        "notif_forumReplyMessage": "Jemand hat auf „{title}“ geantwortet.",
+        "notif_moderationRejectedTitle": "Dein Beitrag wurde nicht veröffentlicht",
+        "notif_moderationRejectedMessage": "Er wurde abgelehnt. Öffne ihn, um den Grund zu sehen.",
+        "notif_ticketAssistantTitle": "Der Assistent hat auf Ihr Ticket geantwortet",
+        "notif_ticketAssistantMessage": "Ein KI-Assistent hat auf „{subject}“ geantwortet. Dort können Sie um eine Person bitten."
       },
       "pageTitles": {
         "notifications": "Benachrichtigungen"
@@ -217,6 +242,9 @@
       },
       "pageDescriptions": {
         "notifications": "Sieh dir jede Benachrichtigung an, die dir gesendet wurde, markiere sie als gelesen und öffne die Seite, auf die sie verweist."
+      },
+      "profile": {
+        "notificationType_moderation_item_rejected": "Ein Beitrag von dir wurde abgelehnt"
       }
     },
     "es": {
@@ -253,7 +281,11 @@
         "notif_ticketRepliedTitle": "Nueva respuesta en tu ticket",
         "notif_ticketRepliedMessage": "Soporte ha respondido a «{subject}».",
         "notif_forumReplyTitle": "Nueva respuesta en tu tema",
-        "notif_forumReplyMessage": "Alguien ha respondido a «{title}»."
+        "notif_forumReplyMessage": "Alguien ha respondido a «{title}».",
+        "notif_moderationRejectedTitle": "Tu publicación no se ha publicado",
+        "notif_moderationRejectedMessage": "Se rechazó. Ábrela para ver el motivo.",
+        "notif_ticketAssistantTitle": "El asistente ha respondido a tu ticket",
+        "notif_ticketAssistantMessage": "Un asistente de IA ha respondido a «{subject}». Allí puedes pedir hablar con una persona."
       },
       "pageTitles": {
         "notifications": "Notificaciones"
@@ -264,6 +296,9 @@
       },
       "pageDescriptions": {
         "notifications": "Consulta todas las notificaciones que te han enviado, márcalas como leídas y abre la página a la que apunta cada una."
+      },
+      "profile": {
+        "notificationType_moderation_item_rejected": "Se rechazó una publicación tuya"
       }
     },
     "et": {
@@ -300,7 +335,11 @@
         "notif_ticketRepliedTitle": "Uus vastus sinu pileti all",
         "notif_ticketRepliedMessage": "Tugi vastas teemale „{subject}“.",
         "notif_forumReplyTitle": "Uus vastus sinu teemale",
-        "notif_forumReplyMessage": "Keegi vastas teemale „{title}“."
+        "notif_forumReplyMessage": "Keegi vastas teemale „{title}“.",
+        "notif_moderationRejectedTitle": "Sinu postitust ei avaldatud",
+        "notif_moderationRejectedMessage": "See lükati tagasi. Ava see, et näha põhjust.",
+        "notif_ticketAssistantTitle": "Assistent vastas sinu piletile",
+        "notif_ticketAssistantMessage": "AI-assistent vastas teemale „{subject}“. Seal saad paluda inimest."
       },
       "pageTitles": {
         "notifications": "Teavitused"
@@ -311,6 +350,9 @@
       },
       "pageDescriptions": {
         "notifications": "Vaata kõiki sulle saadetud teavitusi, märgi need loetuks ja ava leht, millele iga teavitus viitab."
+      },
+      "profile": {
+        "notificationType_moderation_item_rejected": "Sinu postitus lükati tagasi"
       }
     },
     "fr": {
@@ -347,7 +389,11 @@
         "notif_ticketRepliedTitle": "Nouvelle réponse à votre demande",
         "notif_ticketRepliedMessage": "Le support a répondu à « {subject} ».",
         "notif_forumReplyTitle": "Nouvelle réponse à votre sujet",
-        "notif_forumReplyMessage": "Quelqu’un a répondu à « {title} »."
+        "notif_forumReplyMessage": "Quelqu’un a répondu à « {title} ».",
+        "notif_moderationRejectedTitle": "Ta publication n’a pas été publiée",
+        "notif_moderationRejectedMessage": "Elle a été refusée. Ouvre-la pour voir pourquoi.",
+        "notif_ticketAssistantTitle": "L'assistant a répondu à votre ticket",
+        "notif_ticketAssistantMessage": "Un assistant IA a répondu à « {subject} ». Vous pouvez y demander une personne."
       },
       "pageTitles": {
         "notifications": "Notifications"
@@ -358,6 +404,9 @@
       },
       "pageDescriptions": {
         "notifications": "Consultez toutes les notifications qui vous ont été envoyées, marquez-les comme lues et ouvrez la page vers laquelle chacune renvoie."
+      },
+      "profile": {
+        "notificationType_moderation_item_rejected": "Une de tes publications a été refusée"
       }
     },
     "it": {
@@ -394,7 +443,11 @@
         "notif_ticketRepliedTitle": "Nuova risposta al tuo ticket",
         "notif_ticketRepliedMessage": "Il supporto ha risposto a «{subject}».",
         "notif_forumReplyTitle": "Nuova risposta al tuo argomento",
-        "notif_forumReplyMessage": "Qualcuno ha risposto a «{title}»."
+        "notif_forumReplyMessage": "Qualcuno ha risposto a «{title}».",
+        "notif_moderationRejectedTitle": "Il tuo contenuto non è stato pubblicato",
+        "notif_moderationRejectedMessage": "È stato rifiutato. Aprilo per vedere il motivo.",
+        "notif_ticketAssistantTitle": "L'assistente ha risposto al tuo ticket",
+        "notif_ticketAssistantMessage": "Un assistente IA ha risposto a «{subject}». Lì puoi chiedere di parlare con una persona."
       },
       "pageTitles": {
         "notifications": "Notifiche"
@@ -405,6 +458,9 @@
       },
       "pageDescriptions": {
         "notifications": "Vedi ogni notifica che ti è stata inviata, segna come letta e apri la pagina a cui ciascuna rimanda."
+      },
+      "profile": {
+        "notificationType_moderation_item_rejected": "Un tuo contenuto è stato rifiutato"
       }
     },
     "pl": {
@@ -441,7 +497,11 @@
         "notif_ticketRepliedTitle": "Nowa odpowiedź w Twoim zgłoszeniu",
         "notif_ticketRepliedMessage": "Support odpowiedział na „{subject}”.",
         "notif_forumReplyTitle": "Nowa odpowiedź w Twoim temacie",
-        "notif_forumReplyMessage": "Ktoś odpowiedział w temacie „{title}”."
+        "notif_forumReplyMessage": "Ktoś odpowiedział w temacie „{title}”.",
+        "notif_moderationRejectedTitle": "Twój wpis nie został opublikowany",
+        "notif_moderationRejectedMessage": "Został odrzucony. Otwórz go, aby zobaczyć powód.",
+        "notif_ticketAssistantTitle": "Asystent odpowiedział na Twoje zgłoszenie",
+        "notif_ticketAssistantMessage": "Asystent AI odpowiedział na „{subject}”. Możesz tam poprosić o człowieka."
       },
       "pageTitles": {
         "notifications": "Powiadomienia"
@@ -452,6 +512,9 @@
       },
       "pageDescriptions": {
         "notifications": "Zobacz wszystkie powiadomienia, jakie do Ciebie trafiły, oznacz je jako przeczytane i otwórz stronę, na którą każde z nich prowadzi."
+      },
+      "profile": {
+        "notificationType_moderation_item_rejected": "Twój wpis został odrzucony"
       }
     },
     "pt": {
@@ -488,7 +551,11 @@
         "notif_ticketRepliedTitle": "Nova resposta no seu ticket",
         "notif_ticketRepliedMessage": "O suporte respondeu a “{subject}”.",
         "notif_forumReplyTitle": "Nova resposta no seu tópico",
-        "notif_forumReplyMessage": "Alguém respondeu a “{title}”."
+        "notif_forumReplyMessage": "Alguém respondeu a “{title}”.",
+        "notif_moderationRejectedTitle": "A tua publicação não foi publicada",
+        "notif_moderationRejectedMessage": "Foi rejeitada. Abre-a para ver o motivo.",
+        "notif_ticketAssistantTitle": "O assistente respondeu ao seu ticket",
+        "notif_ticketAssistantMessage": "Um assistente de IA respondeu a “{subject}”. Pode pedir lá para falar com uma pessoa."
       },
       "pageTitles": {
         "notifications": "Notificações"
@@ -499,6 +566,9 @@
       },
       "pageDescriptions": {
         "notifications": "Veja todas as notificações que você recebeu, marque-as como lidas e abra a página para a qual cada uma aponta."
+      },
+      "profile": {
+        "notificationType_moderation_item_rejected": "Uma publicação tua foi rejeitada"
       }
     },
     "ru": {
@@ -535,7 +605,11 @@
         "notif_ticketRepliedTitle": "Новый ответ в обращении",
         "notif_ticketRepliedMessage": "Поддержка ответила в обращении «{subject}».",
         "notif_forumReplyTitle": "Новый ответ в вашей теме",
-        "notif_forumReplyMessage": "Кто-то ответил в теме «{title}»."
+        "notif_forumReplyMessage": "Кто-то ответил в теме «{title}».",
+        "notif_moderationRejectedTitle": "Твоя публикация не опубликована",
+        "notif_moderationRejectedMessage": "Она отклонена. Откройте, чтобы узнать причину.",
+        "notif_ticketAssistantTitle": "Ассистент ответил на ваше обращение",
+        "notif_ticketAssistantMessage": "ИИ-ассистент ответил в обращении «{subject}». Там можно позвать человека."
       },
       "pageTitles": {
         "notifications": "Уведомления"
@@ -546,6 +620,9 @@
       },
       "pageDescriptions": {
         "notifications": "Все уведомления, которые вам отправили: отмечайте их как прочитанные и открывайте страницу, на которую ведет каждое из них."
+      },
+      "profile": {
+        "notificationType_moderation_item_rejected": "Твоя публикация отклонена"
       }
     },
     "zh": {
@@ -582,7 +659,11 @@
         "notif_ticketRepliedTitle": "你的工单有新回复",
         "notif_ticketRepliedMessage": "客服回复了“{subject}”。",
         "notif_forumReplyTitle": "你的主题有新回复",
-        "notif_forumReplyMessage": "有人回复了“{title}”。"
+        "notif_forumReplyMessage": "有人回复了“{title}”。",
+        "notif_moderationRejectedTitle": "你的内容未发布",
+        "notif_moderationRejectedMessage": "它已被拒绝。打开查看原因。",
+        "notif_ticketAssistantTitle": "助手回复了你的工单",
+        "notif_ticketAssistantMessage": "AI 助手回复了“{subject}”。你可以在那里转人工。"
       },
       "pageTitles": {
         "notifications": "通知"
@@ -593,6 +674,9 @@
       },
       "pageDescriptions": {
         "notifications": "查看所有发送给你的通知，将它们标为已读，并打开每条通知指向的页面。"
+      },
+      "profile": {
+        "notificationType_moderation_item_rejected": "你的内容被拒绝"
       }
     }
   },
@@ -639,6 +723,11 @@
       "hook": "forum.post.created",
       "type": "action",
       "handler": "listeners/forum-post-created.ts"
+    },
+    {
+      "hook": "moderation.item.rejected",
+      "type": "action",
+      "handler": "listeners/moderation-rejected.ts"
     }
   ],
   "pages": [
@@ -668,6 +757,15 @@
           }
         ]
       }
+    }
+  ],
+  "notificationTypes": [
+    {
+      "eventType": "moderation.item.rejected",
+      "label": "Your Post Was Rejected",
+      "channels": [
+        "inapp"
+      ]
     }
   ]
 }

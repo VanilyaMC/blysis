@@ -34,6 +34,7 @@ export const CORE_ADMIN_API: AdminApiRoute[] = [
     { path: "/v1/settings", permission: "admin.settings" },
     { path: "/v1/admin/languages", permission: "admin.settings" },
     { path: "/v1/admin/maintenance", permission: "admin.settings" },
+    { path: "/v1/admin/ai", permission: "admin.settings" },
     { path: "/v1/admin/rate-limits", permission: "admin.settings" },
     { path: "/v1/admin/alerting", permission: "admin.settings" },
     { path: "/v1/admin/alerting/test", permission: "admin.settings" },
@@ -44,6 +45,7 @@ export const CORE_ADMIN_API: AdminApiRoute[] = [
     { path: "/v1/users", permission: "admin.users" },
     { path: "/v1/users/[id]", permission: "admin.users" },
     { path: "/v1/users/[id]/delete", permission: "admin.users.delete" },
+    { path: "/v1/users/[id]/password", permission: "admin.users" },
     { path: "/v1/users/[id]/sign-in-methods/[provider]", permission: "admin.users" },
     { path: "/v1/admin/impersonate/start", permission: "admin.users.impersonate" },
     { path: "/v1/admin/impersonate/stop", permission: "admin.users.impersonate" },
@@ -54,6 +56,8 @@ export const CORE_ADMIN_API: AdminApiRoute[] = [
     { path: "/v1/admin/warnings", permission: "admin.moderation" },
     { path: "/v1/admin/warnings/[id]", permission: "admin.moderation" },
     { path: "/v1/admin/moderation", permission: "admin.moderation" },
+    { path: "/v1/admin/moderation/reasons", permission: "admin.moderation" },
+    { path: "/v1/admin/moderation/reasons/[id]", permission: "admin.moderation" },
     { path: "/v1/admin/ip-blocks", permission: "admin.moderation" },
     { path: "/v1/admin/ip-blocks/[id]", permission: "admin.moderation" },
     { path: "/v1/admin/customers/[id]/restrictions", permission: "admin.moderation" },
@@ -132,6 +136,10 @@ export interface MemberMutation {
  * nothing.
  */
 export const MEMBER_MUTATIONS: MemberMutation[] = [
+    {
+        path: "/v1/moderation/[provider]/[id]/ask-person",
+        reason: "An author asking a person to look at their own post, once, after a reviewing module rejected it. The handler answers the author and nobody else, and is rate limited per member.",
+    },
     {
         path: "/v1/auth/register",
         reason: "Creating the account. There is nobody to hold a permission yet, and the rate limiter is what stands here instead.",

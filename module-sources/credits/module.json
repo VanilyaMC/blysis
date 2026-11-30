@@ -2,8 +2,8 @@
   "id": "credits",
   "name": "Credit System",
   "description": "Virtual currency wallet for users",
-  "version": "1.16.1",
-  "coreVersion": "^5.39.0",
+  "version": "1.17.0",
+  "coreVersion": "^5.42.0",
   "category": "commerce",
   "author": "Blysis",
   "icon": "Coins",
@@ -24,27 +24,6 @@
       "component": "components/CreditsTab.tsx",
       "order": 35,
       "labelKey": "credits.profileTab"
-    }
-  ],
-  "navbarComponents": [
-    {
-      "id": "CreditBalanceChip",
-      "component": "components/CreditBalanceChip",
-      "order": 30
-    }
-  ],
-  "slotContents": [
-    {
-      "id": "credits-user-menu",
-      "slot": "navbar.userMenu",
-      "component": "slots/UserMenuBalance",
-      "order": 10
-    },
-    {
-      "id": "credits-store-top",
-      "slot": "store.index.top",
-      "component": "slots/StoreBalanceStrip",
-      "order": 10
     }
   ],
   "api": [
@@ -1637,6 +1616,27 @@
     {
       "action": "credits.balance.adjusted",
       "nameKey": "auditBalanceAdjusted"
+    }
+  ],
+  "navbarComponents": [
+    {
+      "id": "CreditBalanceChip",
+      "component": "components/CreditBalanceChip",
+      "order": 30
+    }
+  ],
+  "slotContents": [
+    {
+      "id": "credits-user-menu",
+      "slot": "navbar.userMenu",
+      "component": "slots/UserMenuBalance",
+      "order": 10
+    },
+    {
+      "id": "credits-store-top",
+      "slot": "store.index.top",
+      "component": "slots/StoreBalanceStrip",
+      "order": 10
     }
   ]
 }

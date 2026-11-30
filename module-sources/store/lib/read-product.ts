@@ -52,10 +52,10 @@ export async function readProduct(id: string, locale = "") {
 
     const { lowStockAt } = await moduleSettings<{ lowStockAt: number }>("store");
 
-    // The price the card on the shelf shows and the till takes: the sale
-    // window, a running campaign and a store-wide sale, lowest first. The
-    // availability answer carries the sale window alone. See `offerPrice`
-    // and `withStoreSale`.
+    // The price the card on the shelf shows and the till takes: a running
+    // campaign, then a store-wide sale where one covers this shelf and beats
+    // it (see `withStoreSale`). The availability answer carries the sale
+    // window alone.
     const now = new Date();
     const campaignEntries = await runningCampaignEntries(prisma, now, await siteTimeZone());
     const priced = withStoreSale(

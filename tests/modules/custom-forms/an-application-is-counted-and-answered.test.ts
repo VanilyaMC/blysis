@@ -38,7 +38,6 @@ submissions.findMany = vi.fn(async (args: Parameters<typeof listSubmissions>[0] 
     });
 });
 const users = fakeTable();
-const contentTranslation = fakeTable(() => ({ updatedAt: new Date() }), "id", [["owner", "entity", "recordId", "field", "locale"]]);
 const executeRaw = vi.fn(async () => 0);
 const doActionAsync = vi.fn(async () => {});
 const logActivity = vi.fn(async () => {});
@@ -47,18 +46,19 @@ const prisma = {
     customForm: forms,
     customFormSubmission: submissions,
     user: users,
-    contentTranslation,
     activityFeedItem: { create: vi.fn(async () => ({})) },
     $executeRaw: executeRaw,
     $transaction: undefined as unknown,
 };
-prisma.$transaction = fakeTransaction(prisma, [forms.table, submissions.table, contentTranslation.table]);
+prisma.$transaction = fakeTransaction(prisma, [forms.table, submissions.table]);
 
 vi.mock("@/core/sdk/server", async () => ({
-    // The form's words are read and saved through the real translation
-    // helpers, against the fake table above.
-    ...(await vi.importActual<typeof import("@/core/lib/content-translations")>("@/core/lib/content-translations")),
     prisma,
+    // No translations are seeded here: each record reads as written.
+    translateContent: async (_db: unknown, _kind: unknown, rows: unknown[]) => rows,
+    attachContentTranslations: async (_db: unknown, _kind: unknown, rows: object[]) => rows.map((row) => ({ ...row, translations: {} })),
+    saveContentTranslations: async () => undefined,
+    contentTranslationsInput: (await vi.importActual<typeof import("@/core/lib/content-translations")>("@/core/lib/content-translations")).contentTranslationsInput,
     isAdmin: async (id: string) => admins.has(id),
     readJsonBody: async (request: Request) => request.json(),
     rateLimitForRoleAsync: async () => true,

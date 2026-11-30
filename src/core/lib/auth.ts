@@ -11,15 +11,15 @@ import { SignInRefusal } from "./sign-in-refusal";
 import {
     SESSION_COOKIE_MAX_AGE_SECONDS,
     parseRemember,
-    renewedDeadline,
+    rememberedSession,
     sessionExpired,
     sessionExpiresAt,
 } from "./session-lifetime";
-import { getSessionPolicy } from "./session-policy";
+import { deadlineAfterExpiry, getSessionPolicy } from "./session-policy";
 import { shouldRecheckSession } from "./session-recheck";
 import { SESSION_RECHECK_INTERVAL_SECONDS } from "./session-recheck";
 import { forgetChecked, markChecked, wasCheckedWithin } from "./session-check-memo";
-import { recordSignIn, sessionDeadline, touchSession, SESSION_TOUCH_INTERVAL_MS } from "./session-registry";
+import { recordSignIn, touchSession, SESSION_TOUCH_INTERVAL_MS } from "./session-registry";
 import { PrismaAdapter } from "@auth/prisma-adapter";
 import { coreAuthAdapter } from "./auth-adapter";
 import { prisma } from "./db";
@@ -499,7 +499,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
                 if (!expiredId) return null as unknown as typeof token;
                 const renewedKey = `renewed:${expiredId}`;
                 if (!wasCheckedWithin(renewedKey, SESSION_RECHECK_INTERVAL_SECONDS * 1000)) {
-                    const deadline = renewedDeadline(await getSessionPolicy(), await sessionDeadline(expiredId));
+                    const deadline = await deadlineAfterExpiry(expiredId);
                     if (deadline === null) return null as unknown as typeof token;
                     token.absoluteExpiry = deadline;
                     markChecked(renewedKey);
@@ -651,8 +651,11 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
                 if (tokenId && !wasCheckedWithin(`activity:${tokenId}`, SESSION_TOUCH_INTERVAL_MS)) {
                     const policy = await getSessionPolicy();
                     const now = Date.now();
+                    // Written back, so a token minted before the claim
+                    // existed carries it from here on.
+                    token.remembered = rememberedSession(token, policy, now);
                     const renewTo = policy.renew
-                        ? new Date(sessionExpiresAt(policy, token.remembered === true, now))
+                        ? new Date(sessionExpiresAt(policy, token.remembered, now))
                         : undefined;
                     await touchSession(tokenId, new Date(now), renewTo);
                     if (renewTo) token.absoluteExpiry = renewTo.getTime();

@@ -214,12 +214,15 @@ function generateRegistry() {
     const allNotificationTypes: ({ eventType: string; label: string; description?: string; channels?: string[]; module: string })[] = [];
     const allSeoRoutes: ({ module: string; handler: string })[] = [];
     const allUserDataTables: ({ model: string; key: string; column: string; erasure?: "purge" | "retain"; module: string })[] = [];
+    const allModerationReviewers: { id: string; name: string; handler: string; module: string }[] = [];
     const allModerationProviders: ({ id: string; label: string; labelKey?: string; settingKey?: string; settingLabelKey?: string; settingDescKey?: string; handler: string; module: string })[] = [];
     const allSettings: Record<string, ModuleSetting[]> = {};
     const allSecretSettings = new Set<string>();
     const allEmailApiKeySettings = new Set<string>();
     const allEmailApiKeyEnvVars = new Set<string>();
     const allEmailProviders: { id: string; name: string; handler: string; module: string }[] = [];
+    const allAiProviders: { id: string; name: string; handler: string; module: string }[] = [];
+    const allAiPurposes: { module: string; id: string; labelKey: string; sendsKey: string }[] = [];
 
 
     for (const { moduleName, manifest } of loaded) {
@@ -248,6 +251,10 @@ function generateRegistry() {
                 module: moduleName,
             });
         }
+        if (manifest.aiProvider) {
+            allAiProviders.push({ id: moduleName, name: manifest.aiProvider.name, handler: manifest.aiProvider.handler, module: moduleName });
+        }
+        manifest.aiPurposes?.forEach((purpose) => allAiPurposes.push({ module: moduleName, ...purpose }));
         manifest.settingsCards?.forEach((sc) => allSettingsCards.push({ ...sc, module: moduleName }));
         manifest.navbarComponents?.forEach((nc) => allNavbarComponents.push({ ...nc, module: moduleName }));
         manifest.footerComponents?.forEach((fc) => allFooterComponents.push({ ...fc, module: moduleName }));
@@ -271,6 +278,9 @@ function generateRegistry() {
         }
         manifest.userDataExport?.forEach((u) => allUserDataTables.push({ ...u, module: moduleName }));
         manifest.moderationProviders?.forEach((mp) => allModerationProviders.push({ ...mp, module: moduleName }));
+        if (manifest.moderationReviewer) {
+            allModerationReviewers.push({ id: moduleName, name: manifest.moderationReviewer.name, handler: manifest.moderationReviewer.handler, module: moduleName });
+        }
 
         // Canonical `slots` field. `slotContents` above is the same contribution
         // under its original name, so both feed the one registry `<Slot>` reads.
@@ -539,6 +549,9 @@ export const ModulePages: ModulePage[] = ${JSON.stringify([...allPages].sort((a,
     // The transports installed, as names an operator reads. Plain data, kept
     // apart from the registry beside it: that one holds dynamic imports of
     // server-only handlers and has no business in a browser bundle.
+    dataContent += `export const ModuleAiProviders: { id: string; name: string }[] = ${JSON.stringify(allAiProviders.map((e) => ({ id: e.id, name: e.name })), null, 2)};\n\n`;
+    // What each module sends to an AI provider, for the AI screen to list.
+    dataContent += `export const ModuleAiPurposes: { module: string; id: string; labelKey: string; sendsKey: string }[] = ${JSON.stringify(allAiPurposes, null, 2)};\n\n`;
     dataContent += `export const ModuleEmailProviders: { id: string; name: string }[] = ${JSON.stringify(allEmailProviders.map((e) => ({ id: e.id, name: e.name })), null, 2)};\n\n`;
     dataContent += `export const ModuleWebhookChannels: { id: string; label: string; layout: "json" | "embed" | "attachment"; hosts?: string[]; urlPlaceholder?: string; module: string }[] = ${JSON.stringify(allWebhookChannels, null, 2)};\n`;
     // Picture services a member's face may come from. Plain data the layout
@@ -683,6 +696,18 @@ export const ModulePages: ModulePage[] = ${JSON.stringify([...allPages].sort((a,
     emailContent += '};\n\n';
     fs.writeFileSync(EMAIL_FILE, emailContent);
 
+    // What answers when a module asks for AI. The same shape as mail: core
+    // loads the provider the operator chose and calls it, knowing no vendor.
+    const AI_FILE = path.join(path.dirname(OUTPUT_FILE), 'module-ai.ts');
+    let aiContent = '// Auto-generated server-only AI provider registry\n\n';
+    aiContent += 'export const AiProviderRegistry: Record<string, () => Promise<unknown>> = {\n';
+    for (const ap of allAiProviders) {
+        const handlerPath = ap.handler.replace(/\.tsx?$/, '');
+        aiContent += `  '${ap.id}': () => import('@/modules/${ap.module}/${handlerPath}').then((mod) => mod.default || mod),\n`;
+    }
+    aiContent += '};\n';
+    fs.writeFileSync(AI_FILE, aiContent);
+
     const CRONS_FILE = path.join(path.dirname(OUTPUT_FILE), 'module-crons.ts');
     let cronsContent = '// Auto-generated module cron jobs registry\n\n';
     cronsContent += 'export const ModuleCronJobs: { id: string; schedule: string; module: string; loader: () => Promise<{ default: () => Promise<void> }> }[] = [\n';
@@ -791,6 +816,16 @@ export const ModulePages: ModulePage[] = ${JSON.stringify([...allPages].sort((a,
 
     const MODERATION_FILE = path.join(path.dirname(OUTPUT_FILE), 'module-moderation.ts');
     let moderationContent = '// Auto-generated moderation provider registry - server only\n\n';
+    moderationContent += "export type ModerationState = 'APPROVED' | 'REJECTED' | 'PENDING';\n\n";
+    moderationContent += "/** An item whole, for the author's own page and for a reviewing module. */\n";
+    moderationContent += "export interface ModeratedText {\n";
+    moderationContent += "    id: string;\n";
+    moderationContent += "    authorId: string | null;\n";
+    moderationContent += "    title?: string;\n";
+    moderationContent += "    body: string;\n";
+    moderationContent += "    state: ModerationState;\n";
+    moderationContent += "    href?: string;\n";
+    moderationContent += "}\n\n";
     moderationContent += "export interface ModerationItem {\n";
     moderationContent += "    id: string;\n";
     moderationContent += "    author: { id: string; username: string } | null;\n";
@@ -802,7 +837,12 @@ export const ModulePages: ModulePage[] = ${JSON.stringify([...allPages].sort((a,
     moderationContent += "export interface ModerationProvider {\n";
     moderationContent += "    count(): Promise<number>;\n";
     moderationContent += "    list(skip: number, take: number): Promise<{ items: ModerationItem[]; total: number }>;\n";
-    moderationContent += "    bulkUpdate(ids: string[], newState: 'APPROVED' | 'REJECTED'): Promise<number>;\n";
+    moderationContent += "    bulkUpdate(ids: string[], newState: ModerationState): Promise<number>;\n";
+    // Optional, so a provider written before them still lists, approves and
+    // rejects: one without `listRejected` shows no Rejected view, one without
+    // `read` tells no author and is never handed to a reviewing module.
+    moderationContent += "    listRejected?(skip: number, take: number): Promise<{ items: ModerationItem[]; total: number }>;\n";
+    moderationContent += "    read?(ids: string[]): Promise<ModeratedText[]>;\n";
     moderationContent += "}\n\n";
     moderationContent += "export const ModuleModerationProviders: { id: string; label: string; labelKey?: string; settingKey?: string; settingLabelKey?: string; settingDescKey?: string; module: string; loader: () => Promise<{ default: ModerationProvider }> }[] = [\n";
     for (const mp of allModerationProviders) {
@@ -814,6 +854,56 @@ export const ModulePages: ModulePage[] = ${JSON.stringify([...allPages].sort((a,
         if (mp.settingLabelKey) meta.settingLabelKey = mp.settingLabelKey;
         if (mp.settingDescKey) meta.settingDescKey = mp.settingDescKey;
         moderationContent += `  { ...${JSON.stringify(meta)}, loader: () => import('${importPath}') as Promise<{ default: ModerationProvider }> },\n`;
+    }
+    moderationContent += "];\n\n";
+    // A module that judges what waits, for the kinds set to "review". Core's
+    // round (moderation-review.ts) reads the queue, hands it over in batches
+    // and applies the answers; the reviewer never touches a provider itself.
+    moderationContent += `/** One waiting item, as a reviewer is shown it. */
+export interface ReviewItem {
+    /** The moderation provider's id, such as "forum-post". */
+    kind: string;
+    /** What that kind is called, in English as its manifest says. */
+    kindLabel: string;
+    itemId: string;
+    /** Changes when the text does: an edited post is a new one to judge. */
+    version: string;
+    authorId: string | null;
+    title?: string;
+    body: string;
+}
+
+export interface ReviewVerdict {
+    itemId: string;
+    /** "leave" hands the item to a person, and so does any answer core cannot apply. */
+    decision: 'approve' | 'reject' | 'leave';
+    /** One of the site's enabled reasons; a rejection without one is left. */
+    reasonId?: string | null;
+}
+
+/** How much the reviewer takes on, from its own settings. */
+export interface ReviewCapacity {
+    /** Items one round hands over at most. */
+    perRun: number;
+    /** Items in one call to \`review\`. */
+    batchSize: number;
+    /** Failed calls an item survives before it is left for a person. */
+    maxAttempts: number;
+    /** Provider ids it reviews; empty means every kind set to "review". */
+    kinds: string[];
+}
+
+export interface ModerationReviewer {
+    capacity(): Promise<ReviewCapacity>;
+    /** Throws when it could not judge; every item in the batch then counts a failed attempt. */
+    review(items: ReviewItem[]): Promise<ReviewVerdict[]>;
+}
+
+`;
+    moderationContent += "export const ModuleModerationReviewers: { id: string; name: string; module: string; loader: () => Promise<{ default: ModerationReviewer }> }[] = [\n";
+    for (const mr of allModerationReviewers) {
+        const handlerPath = mr.handler.replace(/\.tsx?$/, '');
+        moderationContent += `  { ...${JSON.stringify({ id: mr.id, name: mr.name, module: mr.module })}, loader: () => import('@/modules/${mr.module}/${handlerPath}') as Promise<{ default: ModerationReviewer }> },\n`;
     }
     moderationContent += "];\n";
     fs.writeFileSync(MODERATION_FILE, moderationContent);

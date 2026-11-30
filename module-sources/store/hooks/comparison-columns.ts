@@ -156,11 +156,10 @@ const columns = async (current: Column[], who?: ColumnsQuestion): Promise<Column
                 comparePrice: unknown;
             };
             const priced = pricedNow(row);
-            // The struck-through figure the card already shows. `pricedNow`
-            // only knows about a sale window, a campaign and a store-wide
-            // sale; a plain compare-at price is the other half of it, and a
-            // table without it prices a rank lower than the card beside it
-            // does.
+            // The struck-through figure the card already shows. `offerPrice`
+            // only knows about a sale window and a campaign; a plain
+            // compare-at price is the other half of it, and a table without
+            // it prices a rank lower than the card beside it does.
             const compareAt = source.comparePrice === null ? null : Number(source.comparePrice);
             const was = priced.was ?? (compareAt !== null && compareAt > priced.price ? compareAt : null);
             const credit = upgradeCredit({ id: source.id, categoryId, price: priced.price }, ladder, ownedIds);

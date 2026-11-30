@@ -9,10 +9,10 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 
 const findFirst = vi.fn();
-// No translation stored: the resolver reads each row back as written.
 vi.mock("@/core/sdk/server", () => ({
     prisma: { customPage: { findFirst } },
-    translateContent: async (_client: unknown, _kind: string, rows: unknown[]) => rows,
+    // No translations are seeded here: each record reads as written.
+    translateContent: async (_db: unknown, _kind: unknown, rows: unknown[]) => rows,
 }));
 
 const { default: customPageExists } = await import("@/modules/custom-pages/lib/route-exists");

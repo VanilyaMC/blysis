@@ -118,8 +118,7 @@ async function priceInGame(product: PricedProduct, quantity: number, ownerId: st
                 name: product.name,
                 type: product.type,
                 // The sale window, a running campaign and a store-wide sale,
-                // lowest first, as the checkout and the in-game catalogue
-                // price it.
+                // as the checkout and the in-game catalogue price it.
                 price: withStoreSale(
                     offerPrice({ ...rulesOf(product as unknown as ProductRow), id: product.id }, campaignEntries, now),
                     { listPrice: rulesOf(product as unknown as ProductRow).price, categoryId: product.categoryId },

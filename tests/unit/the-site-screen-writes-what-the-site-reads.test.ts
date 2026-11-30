@@ -73,6 +73,16 @@ describe("what the screen saves", () => {
         for (const key of Object.keys(patch)) expect(key).toMatch(/^site_[a-z_]+$/);
     });
 
+    it("saves an address typed without its scheme as the web address it is", () => {
+        const form = siteFormFromSettings({});
+        const patch = siteSettingsPatch({ ...form, site_facebook_url: "facebook.com/acme", site_discord_url: "discord.gg/acme" }, {});
+        expect(patch.site_facebook_url).toBe("https://facebook.com/acme");
+        expect(patch.site_discord_url).toBe("https://discord.gg/acme");
+        // A page of the site's own and a cleared field stay as they are.
+        expect(siteSettingsPatch({ ...form, site_discord_url: "/discord" }, {}).site_discord_url).toBe("/discord");
+        expect(siteSettingsPatch({ ...form, site_x_url: "" }, {}).site_x_url).toBe("");
+    });
+
     it("empties an old key it carried forward, so clearing the field later is not undone by it", () => {
         const loaded = { socialFacebook: "https://facebook.com/acme", siteDescription: "" };
         const patch = siteSettingsPatch(siteFormFromSettings(loaded), loaded);
@@ -111,7 +121,8 @@ describe("the wiring", () => {
     const read = (file: string) => fs.readFileSync(path.join(ROOT, file), "utf8");
 
     it("publishes and caps every link the footer reads", () => {
-        // The allowlist lives with the shared reader the route and the layout use.
+        // The keys a visitor may read live beside the reader the endpoint and
+        // the root layout share.
         const publicRoute = read("src/core/lib/public-settings.ts");
         const settingsRoute = read("src/app/api/v1/settings/route.ts");
         expect(SITE_SOCIAL_LINKS.length).toBe(6);

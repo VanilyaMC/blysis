@@ -52,10 +52,10 @@ export default function FormPage({ params }: PageProps) {
     const { slug } = use(params);
     const t = useTranslations("customForms");
     const commonT = useTranslations("common");
+    const pathname = usePathname();
     // The endpoint reads the form in this language, and the original where
     // the admin wrote none.
     const locale = useLocale();
-    const pathname = usePathname();
     const [form, setForm] = useState<CustomForm | null>(null);
     const [viewer, setViewer] = useState<Viewer>({ signedIn: false });
     // Bumped after a submission, so the status beside the form is read again.
@@ -80,7 +80,7 @@ export default function FormPage({ params }: PageProps) {
                 setLoading(false);
             });
         return () => { cancelled = true; };
-    }, [slug, locale, reload]);
+    }, [slug, reload, locale]);
 
     /*
      * Whatever check the operator put in front of this form.
@@ -117,12 +117,12 @@ export default function FormPage({ params }: PageProps) {
                  */
                 const said = await res.json().catch(() => null) as
                     { reason?: string; code?: string; field?: string; label?: string; limit?: number } | null;
-                // The question as this reader was shown it; the endpoint only
-                // knows the original. A refusal about the answers names a
-                // `reason`; one about who is sending, sign-in or the
-                // allowance, a `code`.
-                const label = form.fields.find((f) => f.name === said?.field)?.label ?? said?.label ?? "";
+                // A refusal about the answers names a `reason`; one about who
+                // is sending, sign-in or the allowance, a `code`.
                 const why = said?.reason ?? said?.code;
+                // The question as this reader was shown it; the endpoint only
+                // knows the original.
+                const label = form.fields.find((f) => f.name === said?.field)?.label ?? said?.label ?? "";
                 const key = why
                     ? `err_${why.replace(/_(.)/g, (_, c: string) => c.toUpperCase())}`
                     : null;

@@ -3,7 +3,6 @@
 import { Coins } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/core/sdk/navigation";
-import { buttonClassName } from "@/core/sdk/ui";
 import { useCreditBalance } from "../lib/use-credit-balance";
 
 /**
@@ -13,7 +12,7 @@ import { useCreditBalance } from "../lib/use-credit-balance";
  */
 export default function StoreBalanceStrip() {
     const t = useTranslations("credits");
-    const { balance, canLoad, formatted } = useCreditBalance();
+    const { balance, formatted } = useCreditBalance();
 
     if (balance === null) return null;
 
@@ -25,11 +24,6 @@ export default function StoreBalanceStrip() {
             <Link href="/profile?section=credits" className="text-sm font-medium tabular-nums text-foreground hover:text-primary">
                 {t("bal_store", { amount: formatted })}
             </Link>
-            {canLoad && (
-                <Link href="/store/credits" className={buttonClassName("default", "sm", "ml-auto")}>
-                    {t("loadCredits")}
-                </Link>
-            )}
         </div>
     );
 }

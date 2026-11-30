@@ -3,6 +3,7 @@ import { moduleSettings, prisma, rateLimitForRole, readJsonBody } from "@/core/s
 import { auth } from "@/core/sdk/auth";
 import { PENDING, receivesGifts, sentGifts, setReceivesGifts } from "../../lib/gifts";
 import { chestSettingsSchema } from "../../lib/validations";
+import { buyersVariant } from "../../lib/variants";
 
 /**
  * GET /api/v1/chest - what a member has bought and not yet claimed.
@@ -62,8 +63,11 @@ export async function GET() {
         // is left to ask, and refusing is the answer that cannot move
         // something an operator meant to keep in one place. A gift that is
         // still waiting cannot be passed on before it is accepted.
-        items: items.map((item) => ({
+        // The values a row delivers with stay on the server, like the
+        // variant's commands: they carry the operator's own (`buyersLineMetadata`).
+        items: items.map(({ variables: _variables, ...item }) => ({
             ...item,
+            variant: buyersVariant(item.variant),
             pendingGift: item.giftState === PENDING,
             from: item.giftedById ? (senders.get(item.giftedById) ?? null) : null,
             canGift: item.giftState !== PENDING && travels.has(item.productId),

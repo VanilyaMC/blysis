@@ -3,7 +3,7 @@
   "name": "Popups",
   "description": "Modal popup notifications and promotions",
   "version": "1.5.0",
-  "coreVersion": "^5.34.0",
+  "coreVersion": "^5.37.0",
   "category": "management",
   "author": "Blysis",
   "icon": "Bell",

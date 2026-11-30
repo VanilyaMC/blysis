@@ -3,7 +3,7 @@
   "name": "Minecraft Heads",
   "description": "Draws a member who has no picture as the Minecraft head of the account with their username, from a public head service the operator picks. On an offline-mode server, names are not proven, so a member gets the skin of the premium account that holds their name, or initials when none does.",
   "version": "1.0.0",
-  "coreVersion": "^5.33.0",
+  "coreVersion": "^5.35.0",
   "category": "integration",
   "author": "MrMirhan",
   "icon": "UserRound",

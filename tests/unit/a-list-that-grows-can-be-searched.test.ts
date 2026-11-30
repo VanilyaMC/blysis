@@ -36,6 +36,8 @@ const ROOT = process.cwd();
  * Screens whose list does not grow with use. Each line says why.
  */
 const BOUNDED: Record<string, string> = {
+    "module-sources/ai-support/pages/admin/settings/page.tsx":
+        "A settings form. What repeats on it is the desk's departments, the seven days of the week and the knowledge sources installed: each as long as an operator made it, not as long as the site has been running.",
     "src/app/[locale]/(admin)/admin/cron/page.tsx":
         "The jobs the app and its modules declare. The list is as long as the code, not as long as the site has been running.",
     "src/app/[locale]/(admin)/admin/modules/page.tsx":
@@ -88,6 +90,8 @@ const BOUNDED: Record<string, string> = {
         "A settings form. What it repeats is the fields of one record.",
     "src/app/[locale]/(admin)/admin/settings/rate-limits/page.tsx":
         "One row per limit the app declares, which is as long as the code.",
+    "src/app/[locale]/(admin)/admin/settings/ai/page.tsx":
+        "The providers installed and one row per purpose the installed modules declare. Usage is totalled into those rows, so the list is as long as the code, not as long as the site has run.",
     "src/app/[locale]/(admin)/admin/settings/theme/page.tsx":
         "The themes installed, which an operator installs one at a time.",
     "src/app/[locale]/(admin)/admin/modules/updates/page.tsx":

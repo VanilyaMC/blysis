@@ -13,7 +13,6 @@ import { usePathname } from "@/core/sdk/navigation";
  * the account menu and the shop's strip on one request.
  */
 const BALANCE_URL = "/api/v1/credits?limit=1";
-const OPTIONS_URL = "/api/v1/store/credits/options";
 
 /**
  * Short, so a page change after a purchase or a transfer reads the new
@@ -37,8 +36,6 @@ export function announceBalanceChanged(): void {
 interface CreditBalance {
     /** The balance, or null while unknown, signed out, or when it could not be read. */
     balance: number | null;
-    /** Whether a shop on this site sells credits, so a "load" link leads somewhere. */
-    canLoad: boolean;
     /** The balance written for this reader, two decimals, their separator. */
     formatted: string;
 }
@@ -55,7 +52,6 @@ export function useCreditBalance(): CreditBalance {
     const pathname = usePathname();
     const format = useFormatter();
     const [balance, setBalance] = useState<number | null>(null);
-    const [canLoad, setCanLoad] = useState(false);
     const [changes, setChanges] = useState(0);
     const signedIn = Boolean(session?.user);
 
@@ -77,20 +73,9 @@ export function useCreditBalance(): CreditBalance {
         return () => { active = false; };
     }, [signedIn, pathname, changes]);
 
-    useEffect(() => {
-        if (!signedIn) return;
-        let active = true;
-        // The shop is another module, so whether credits can be bought is
-        // asked of it rather than assumed; a refusal is a "no".
-        sharedJson(OPTIONS_URL)
-            .then(() => { if (active) setCanLoad(true); })
-            .catch(() => { if (active) setCanLoad(false); });
-        return () => { active = false; };
-    }, [signedIn]);
-
     const formatted = balance === null
         ? ""
         : format.number(balance, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-    return { balance, canLoad, formatted };
+    return { balance, formatted };
 }

@@ -2,9 +2,9 @@ import { NextRequest, NextResponse } from "next/server";
 import { attachContentTranslations, challengeFieldsFrom, contentTranslationsInput, deleteContentTranslations, getClientIP, isAdmin, prisma, rateLimitForRoleAsync, readContentTranslations, readJsonBody, runChallenge, saveContentTranslations } from "@/core/sdk/server";
 import { auth } from "@/core/sdk/auth";
 import { checkAnswers, formSubmissionSchema, formUpdateSchema, limitWithoutSignIn, storedFieldsSchema } from "../../lib/validations";
-import { FORM_TEXT, formTextLimits, translateForm, withStaleCleared } from "../../lib/form-text";
 import { usedAllowance } from "../../lib/allowance";
 import { memberStatus } from "../../lib/member-status";
+import { FORM_TEXT, formTextLimits, translateForm, withStaleCleared } from "../../lib/form-text";
 
 type RouteParams = { params: Promise<{ slug: string }> };
 
@@ -33,16 +33,17 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
     });
     if (!form) return NextResponse.json({ error: "Form not found" }, { status: 404 });
 
+    const translated = await translateForm(prisma, form, query.get("locale") ?? "");
+
     /*
      * Who is reading, as far as this form cares: a visitor is told to sign
      * in where the form asks for it, and a member sees what they already
      * sent and what was decided, so an application that has been answered
      * is not a blank form inviting them to send it again.
      */
-    const shown = await translateForm(prisma, form, query.get("locale") ?? "");
     const session = await auth();
     const userId = session?.user?.id;
-    if (!userId) return NextResponse.json({ form: shown, viewer: { signedIn: false } });
+    if (!userId) return NextResponse.json({ form: translated, viewer: { signedIn: false } });
 
     const [used, sent] = await Promise.all([
         usedAllowance(prisma, form, userId),
@@ -54,7 +55,7 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
         }),
     ]);
     return NextResponse.json({
-        form: shown,
+        form: translated,
         viewer: {
             signedIn: true,
             used,

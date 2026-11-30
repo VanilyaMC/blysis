@@ -1,23 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
-import { refuseSilenced, isRestrictedFrom } from "@/core/sdk/server";
+import { refuseSilenced, isRestrictedFrom, moderationStateFor } from "@/core/sdk/server";
 import { pageParams, hasPermission, prisma, rateLimitForRole, readJsonBody } from "@/core/sdk/server";
 import { auth } from "@/core/sdk/auth";
 import { forumPostSchema, forumTopicUpdateSchema } from "../../../lib/validations";
-import { countTopicView, readTopic } from "../../../lib/read-topic";
+import { readTopic } from "../../../lib/read-topic";
 import { accessToCategory } from "../../../lib/visible-categories";
-
-type ModerationSettingValue = {
-    blog_comments?: "auto" | "manual";
-    forum_topics?: "auto" | "manual";
-    forum_posts?: "auto" | "manual";
-    suggestions?: "auto" | "manual";
-};
-
-async function getModerationMode(field: keyof ModerationSettingValue): Promise<"auto" | "manual"> {
-    const setting = await prisma.setting.findUnique({ where: { key: "moderation" } });
-    const value = (setting?.value ?? {}) as ModerationSettingValue;
-    return value[field] === "manual" ? "manual" : "auto";
-}
 
 type RouteParams = { params: Promise<{ id: string }> };
 
@@ -27,7 +14,8 @@ type RouteParams = { params: Promise<{ id: string }> };
 // page renders the topic on the server now and the two must not disagree: a
 // private section hidden by one and not the other is worse than one nobody
 // hid. This endpoint is still what pages the replies and what the page asks
-// again after somebody posts.
+// again after somebody posts, which is why it counts no view: the page counts
+// the one visit when it renders, and turning a page of replies is not another.
 export async function GET(request: NextRequest, { params }: RouteParams) {
     const { id } = await params;
 
@@ -40,7 +28,6 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
     if (!read) {
         return NextResponse.json({ error: "Topic not found" }, { status: 404 });
     }
-    await countTopicView(read.topic.id);
 
     return NextResponse.json(read);
 }
@@ -104,8 +91,7 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
         return NextResponse.json({ error: "This topic is locked" }, { status: 403 });
     }
 
-    const mode = await getModerationMode("forum_posts");
-    const moderationState = mode === "manual" ? "PENDING" : "APPROVED";
+    const moderationState = await moderationStateFor("forum_posts");
 
     // Kept out of the forum without being kept off the site. Asked by this
     // module's own word: core stores the scope and never reads it.

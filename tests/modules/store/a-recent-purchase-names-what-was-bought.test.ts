@@ -26,20 +26,17 @@ const findMany = vi.fn(async (args: { select: { items?: { select?: Record<string
     }));
 });
 
-// The same route also ranks spenders; those reads find nothing here, so
-// the test stays about the purchases list.
+// The leaderboards beside the list add each order in its own currency; they
+// have nothing to add here.
 vi.mock("@/core/sdk/server", () => ({
     isModuleEnabled: vi.fn(async () => true),
     siteCurrency: vi.fn(async () => "USD"),
-    log: { warn: vi.fn(), error: vi.fn(), info: vi.fn() },
     prisma: {
         order: { findMany, groupBy: vi.fn(async () => []) },
         creditTopUp: { groupBy: vi.fn(async () => []) },
         user: { findMany: vi.fn(async () => []) },
     },
 }));
-
-vi.mock("@/core/sdk", () => ({ applyFiltersAsync: vi.fn(async (_hook: string, value: unknown) => value) }));
 
 const { GET } = await import("@/modules/store/api/widget-stats/route");
 

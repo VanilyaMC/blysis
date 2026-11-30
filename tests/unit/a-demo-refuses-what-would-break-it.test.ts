@@ -27,6 +27,7 @@ const ROOT = process.cwd();
 const MUST_REFUSE: [string, string, string][] = [
     ["POST", "/api/v1/admin/maintenance", "closing the site"],
     ["POST", "/api/v1/admin/rate-limits", "refusing every request"],
+    ["PATCH", "/api/v1/admin/ai", "capping every AI call at nothing"],
     ["DELETE", "/api/v1/roles/admin-role-id", "deleting the role that opens the panel"],
     ["PATCH", "/api/v1/roles/admin-role-id", "taking the panel's permissions off it"],
     ["PATCH", "/api/v1/admin/translations", "rewriting every string on the site"],
@@ -64,7 +65,8 @@ const SAFE_FAMILIES: { pattern: RegExp; why: string }[] = [
     { pattern: /^\/api\/v1\/themes\/[^/]+\/(?:customization|settings)/, why: "per-mode colour tokens, which the reset puts back" },
     { pattern: /^\/api\/v1\/(?:webhook|webhooks)\//, why: "a provider calling in, authenticated by its own signature rather than by a session" },
     { pattern: /^\/api\/v1\/(?:birfatura|parasut|iyzico|paytr|param|stripe|paypal|mollie|midtrans|razorpay|mercadopago|coinbase-commerce|coinpayments|nowpayments|paymentwall|paysafecard)/, why: "a gateway's own callback, the same" },
-    { pattern: /^\/api\/v1\/(?:admin\/dev|admin\/moderation|admin\/warnings|moderation)/, why: "moderation of seeded rows, which the reset puts back" },
+    { pattern: /^\/api\/v1\/(?:admin\/dev|admin\/moderation|admin\/warnings|moderation|ai-moderation\/admin\/undo)/, why: "moderation of seeded rows, which the reset puts back" },
+    { pattern: /^\/api\/v1\/ai-support\/admin\/drafts\//, why: "staff marking the assistant's draft used or set aside: a status on a row the reset clears, sent to nobody" },
     { pattern: /^\/api(?:\/v1)?\/setup/, why: "answered only while setup is incomplete, which a demo never is" },
     { pattern: /^\/api\/v1\/a\/b$/, why: "the module dispatcher: it forwards, and the proxy has already read the real path" },
     { pattern: /^\/api\/v1\/(?:error-report|notification-preferences)$/, why: "a browser reporting its own trouble, and a member's own switches" },

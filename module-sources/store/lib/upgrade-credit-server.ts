@@ -85,8 +85,8 @@ export async function ownedRungsOn(
         categoryId: row.categoryId,
         // The price the shelf credits against: a sale, a running campaign or
         // a store-wide sale on the rung somebody owns is what they actually
-        // put toward the one above it, and the listing's ladder is priced the
-        // same way.
+        // put toward the one above it, as the shelf draws the rung they are
+        // buying.
         price: withStoreSale(
             offerPrice(
                 {

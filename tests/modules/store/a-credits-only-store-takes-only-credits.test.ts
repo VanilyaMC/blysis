@@ -19,9 +19,6 @@ const product = { current: { type: "ONE_TIME", price: 100 } };
 const balance = { current: 0 };
 
 const db = {
-    // No store-wide sale or campaign is running.
-    storeSale: { findMany: async () => [] },
-    campaign: { findMany: async () => [] },
     product: {
         findMany: vi.fn(async ({ where }: { where: { stock?: unknown } }) => where.stock ? [] : [
             {
@@ -55,6 +52,10 @@ const db = {
     productVariable: { findMany: vi.fn(async () => []) },
     bulkDiscount: { findMany: vi.fn(async () => []) },
     orderItem: { aggregate: vi.fn(async () => ({ _sum: { quantity: 0 } })) },
+    // No store-wide sale runs in these tests.
+    storeSale: { findMany: vi.fn(async () => []) },
+    // No campaign runs in these tests.
+    campaign: { findMany: vi.fn(async () => []) },
     setting: {
         findUnique: vi.fn(async ({ where }: { where: { key: string } }) => (where.key === "default_currency" ? { value: "TRY" } : null)),
     },

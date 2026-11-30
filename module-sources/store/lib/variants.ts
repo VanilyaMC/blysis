@@ -134,6 +134,18 @@ export function offeredVariants(raw: unknown): ProductVariant[] {
 }
 
 /**
+ * Why a product of this type may not offer these variants, or null.
+ *
+ * A subscription renews at what its first checkout charged, on the product's
+ * own interval, so a variant's price and duration would be charged on the
+ * wrong clock: a "12 months" variant of a monthly plan, every month. Asked
+ * when a product is saved and again at the checkout.
+ */
+export function variantsRefusal(type: string | null | undefined, raw: unknown): "store_variant_subscription" | null {
+    return type === "SUBSCRIPTION" && offeredVariants(raw).length > 0 ? "store_variant_subscription" : null;
+}
+
+/**
  * The variant a basket line names, or why it names none a buyer may have.
  *
  * A product that offers variants is never sold without one: its own price is
@@ -222,6 +234,19 @@ export function variantLineName(productName: string, variant: ProductVariant | n
     return label ? `${productName} - ${label}` : productName;
 }
 
+/**
+ * The product's own name back out of a line's, given the label the line kept.
+ *
+ * The other way round from `variantLineName`, which wrote the line's name
+ * from the same label (`snapshotOf` keeps it in the buyer's language too). A
+ * name that does not end the way it would have is handed back whole.
+ */
+export function productNameOf(lineName: string, variantLabel: string | null | undefined): string {
+    const label = variantLabel?.trim();
+    const suffix = label ? ` - ${label}` : "";
+    return suffix && lineName.endsWith(suffix) ? lineName.slice(0, -suffix.length) : lineName;
+}
+
 /** What a line keeps of the variant it was bought as. */
 export function snapshotOf(variant: ProductVariant, locale: string): VariantSnapshot {
     return {
@@ -250,6 +275,30 @@ export function snapshotIn(value: unknown): VariantSnapshot | null {
         durationDays: typeof days === "number" && Number.isInteger(days) && days > 0 ? days : null,
         commands: commandsOf(raw.commands),
     };
+}
+
+/**
+ * A kept variant as its buyer may read it: everything but the commands it
+ * runs, which are the shop's as much on an order as on the product page.
+ * Anything that is not a kept variant is handed back as it came.
+ */
+export function buyersVariant(value: unknown): unknown {
+    if (!isRecord(value) || !("commands" in value)) return value;
+    const { commands: _commands, ...rest } = value;
+    return rest;
+}
+
+/**
+ * An order line's metadata as its buyer may read it: the variant without its
+ * commands (`buyersVariant`), and without the values the line delivers with.
+ * Those carry the operator's own values over the buyer's answers
+ * (`variablesWithVariant`), which the product page keeps off the shelf, and
+ * no screen a buyer sees reads them.
+ */
+export function buyersLineMetadata(metadata: unknown): unknown {
+    if (!isRecord(metadata)) return metadata;
+    const { variables: _variables, ...rest } = metadata;
+    return isRecord(rest.variant) ? { ...rest, variant: buyersVariant(rest.variant) } : rest;
 }
 
 /** How many units a line of this many delivers. */

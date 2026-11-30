@@ -36,9 +36,11 @@ const db = {
         updateMany: vi.fn(async () => ({ count: 1 })),
         count: vi.fn(async () => 0),
     },
-    // The per-customer limit reads the coupon; a refund withdraws the
-    // thank-you coupon the order earned, and these orders earned none.
-    coupon: { findUnique: vi.fn(async () => null as unknown), updateMany: vi.fn(async () => ({ count: 0 })) },
+    coupon: {
+        findUnique: vi.fn(async () => null as unknown),
+        // A refund withdraws the thank-you coupon the order earned; these orders earned none.
+        updateMany: vi.fn(async () => ({ count: 0 })),
+    },
     chestItem: {
         create: vi.fn(async () => ({})),
         createMany: vi.fn(async () => ({ count: 1 })),
@@ -126,9 +128,9 @@ vi.mock("@/core/sdk/server", () => ({
     log,
     rolesHeldBy,
     revokeRole,
-    // Delivery asks whether the shop holds purchases in the chest. It does
-    // not here, so a paid order runs its commands as it always did.
-    // Settlement asks whether the shop thanks buyers with a coupon; it does not here.
+    // Settlement asks whether the shop thanks buyers with a coupon, and
+    // delivery whether it holds purchases in the chest. Neither does here,
+    // so a paid order runs its commands as it always did.
     moduleSettings: vi.fn(async () => ({})),
 }));
 
@@ -397,11 +399,6 @@ describe("settleOrder", () => {
     });
 });
 
-/**
- * An order holds what the store asked the gateway to collect, and a
- * settlement is held against it. The gateway's word for the amount used to be
- * the only one there was: a cent settled an order of fifty.
- */
 describe("settleOrder, against a per-person limit", () => {
     const limited = { id: "prod-1", durationDays: null, grantsRoleId: null, perPersonLimit: 1, perPersonPeriod: "ever" };
 
@@ -510,6 +507,11 @@ describe("settleOrder, after the money went back", () => {
     });
 });
 
+/**
+ * An order holds what the store asked the gateway to collect, and a
+ * settlement is held against it. The gateway's word for the amount used to be
+ * the only one there was: a cent settled an order of fifty.
+ */
 describe("settleOrder, for an order placed with a creator's code", () => {
     const withCode = { ...paidOrder, status: "PENDING", total: 50, metadata: { playerName: "Steve", creatorCode: "ALEX" } };
 

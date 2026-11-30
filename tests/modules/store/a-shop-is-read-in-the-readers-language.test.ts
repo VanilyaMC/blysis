@@ -42,6 +42,7 @@ const tables = {
     productCommand: fakeTable(),
     productVariable: fakeTable(),
     setting: fakeTable(),
+    // The goal adds each currency apart and converts it (#124); nothing was paid here.
     order: { aggregate: async () => ({ _sum: { total: 0 } }), groupBy: async () => [] },
     contentTranslation: fakeTable(() => ({ updatedAt: new Date() }), "id", [["owner", "entity", "recordId", "field", "locale"]]),
 };

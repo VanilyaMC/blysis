@@ -4,8 +4,7 @@
  *
  * The balance was drawn only inside the profile's credits section. It is now
  * in the site's bar, in the account menu and at the top of the shop, all from
- * one request, and the "load credits" link appears only when the shop says it
- * sells them. A visitor, or a member whose balance could not be read, sees
+ * one request. A visitor, or a member whose balance could not be read, sees
  * none of it.
  */
 import React from "react";
@@ -43,16 +42,12 @@ const { invalidateShared } = await import("@/core/lib/shared-request");
 interface Answers {
     balance?: number;
     balanceStatus?: number;
-    shopSellsCredits?: boolean;
 }
 
-function answer({ balance = 10, balanceStatus = 200, shopSellsCredits = true }: Answers = {}) {
+function answer({ balance = 10, balanceStatus = 200 }: Answers = {}) {
     const fetchMock = vi.fn(async (url: string) => {
         if (url.startsWith("/api/v1/credits")) {
             return new Response(JSON.stringify({ balance }), { status: balanceStatus });
-        }
-        if (url === "/api/v1/store/credits/options") {
-            return new Response(JSON.stringify({ options: [] }), { status: shopSellsCredits ? 200 : 404 });
         }
         return new Response("{}", { status: 404 });
     });
@@ -111,27 +106,16 @@ describe("the balance in the bar", () => {
 });
 
 describe("the balance in the account menu", () => {
-    it("offers loading credits when the shop sells them, and closes the menu on a click", async () => {
+    it("leads to the credits section and closes the menu on a click", async () => {
         answer({ balance: 10 });
         const close = vi.fn();
         draw(<UserMenuBalance close={close} />);
 
         const row = await screen.findByText("Credits: 10.00");
         expect(row.closest("a")?.getAttribute("href")).toBe("/profile?section=credits");
-        const load = await screen.findByText("Load credits");
-        expect(load.closest("a")?.getAttribute("href")).toBe("/store/credits");
 
         fireEvent.click(row);
         expect(close).toHaveBeenCalledTimes(1);
-    });
-
-    it("offers no way to load credits on a site whose shop does not sell them", async () => {
-        const fetchMock = answer({ shopSellsCredits: false });
-        draw(<UserMenuBalance />);
-
-        await screen.findByText("Credits: 10.00");
-        await waitFor(() => expect(fetchMock).toHaveBeenCalledWith("/api/v1/store/credits/options"));
-        expect(screen.queryByText("Load credits")).toBeNull();
     });
 });
 
@@ -141,7 +125,6 @@ describe("the balance at the top of the shop", () => {
         draw(<StoreBalanceStrip />);
 
         expect(await screen.findByText("Your balance: 75.00 credits")).toBeTruthy();
-        expect(await screen.findByText("Load credits")).toBeTruthy();
     });
 
     it("is not there for a visitor", () => {
@@ -166,9 +149,7 @@ describe("one page", () => {
 
         await screen.findByText("Your balance: 5.00 credits");
         const balanceCalls = fetchMock.mock.calls.filter(([url]) => String(url).startsWith("/api/v1/credits"));
-        const optionCalls = fetchMock.mock.calls.filter(([url]) => url === "/api/v1/store/credits/options");
         expect(balanceCalls).toHaveLength(1);
-        expect(optionCalls).toHaveLength(1);
     });
 });
 

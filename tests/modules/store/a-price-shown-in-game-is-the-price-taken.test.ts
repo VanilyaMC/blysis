@@ -152,20 +152,6 @@ describe("a price quoted in game", () => {
         expect(charged).toBe(3);
     });
 
-    it("is the lowest of a running campaign and a store-wide sale", async () => {
-        storeSales.push({
-            id: "s1", name: "Weekend", percent: 20, categoryIds: [], isActive: true,
-            startsAt: new Date(Date.now() - 60_000), endsAt: new Date(Date.now() + 60_000),
-        });
-        campaigns.push({ isActive: true, days: [], fromMinute: null, untilMinute: null, entries: [{ productId: "p_big", price: 4.5, stock: null }] });
-        await expect(quoteWithCredits(ask)).resolves.toEqual({ ok: true, each: 4, total: 4 });
-        campaigns[0].entries[0].price = 3;
-        const catalogue = await inGameCatalog();
-        expect(catalogue.categories[0]?.products[0]?.price).toBe(3);
-        await purchaseWithCredits(buy);
-        expect(charged).toBe(3);
-    });
-
     it("for a gift, is refused where the gift would be, and tells nothing of what the member owns", async () => {
         owned.push({ productId: "p_small" });
         db.user.findUnique.mockResolvedValueOnce({ receiveGifts: false, creditBalance: 0 } as never);

@@ -10,10 +10,10 @@
  * `tests/unit/the-sites-name-is-the-same-on-both-sides.test.tsx` holds the
  * first render.
  */
-import { withEnvironmentFallbacks } from "@/core/lib/site-contact";
 import { prisma } from "@/core/lib/db";
 import { cached } from "@/core/lib/cache";
 import { SETTINGS_CACHE, getDurationMs } from "@/core/lib/security-settings";
+import { withEnvironmentFallbacks } from "@/core/lib/site-contact";
 
 // Public settings keys that can be read without authentication.
 // Only core platform keys - module-specific settings (Discord widget IDs,
@@ -115,15 +115,20 @@ export async function readPublicSettings(): Promise<PublicSettings> {
         },
     );
 
-    // The documented environment variables fill links the operator left
-    // empty, on the server, so a browser never has to read them.
-    const withFallbacks = withEnvironmentFallbacks(settings, {
-        SITE_EMAIL: process.env.SITE_EMAIL,
-        COMMUNITY_URL: process.env.COMMUNITY_URL,
-        SOCIAL_FACEBOOK: process.env.SOCIAL_FACEBOOK,
-        SOCIAL_INSTAGRAM: process.env.SOCIAL_INSTAGRAM,
-        SOCIAL_TWITTER: process.env.SOCIAL_TWITTER,
-        SOCIAL_YOUTUBE: process.env.SOCIAL_YOUTUBE,
-    });
-    return { settings: withFallbacks, cacheSeconds: Math.floor(ttlMs / 1000) };
+    return {
+        // The documented environment fallbacks are applied here, on the
+        // server, because the browser cannot read them, and here rather
+        // than in the endpoint so the first paint carries them too.
+        // Each variable is named, so `the-example-env-is-the-env` can see it
+        // is read.
+        settings: withEnvironmentFallbacks(settings, {
+            SITE_EMAIL: process.env.SITE_EMAIL,
+            COMMUNITY_URL: process.env.COMMUNITY_URL,
+            SOCIAL_FACEBOOK: process.env.SOCIAL_FACEBOOK,
+            SOCIAL_INSTAGRAM: process.env.SOCIAL_INSTAGRAM,
+            SOCIAL_TWITTER: process.env.SOCIAL_TWITTER,
+            SOCIAL_YOUTUBE: process.env.SOCIAL_YOUTUBE,
+        }),
+        cacheSeconds: Math.floor(ttlMs / 1000),
+    };
 }

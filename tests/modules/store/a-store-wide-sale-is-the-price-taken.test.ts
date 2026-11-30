@@ -50,12 +50,12 @@ const db = {
         // re-checks it, so handing back every row tests that half too.
         findMany: vi.fn(async () => sales.current),
     },
-    // No campaign is running.
-    campaign: { findMany: async () => [] },
     category: { findMany: vi.fn(async () => shelves.current) },
     productVariable: { findMany: vi.fn(async () => []) },
     bulkDiscount: { findMany: vi.fn(async () => []) },
     orderItem: { aggregate: vi.fn(async () => ({ _sum: { quantity: 0 } })) },
+    // No campaign runs in these tests.
+    campaign: { findMany: vi.fn(async () => []) },
     setting: {
         findUnique: vi.fn(async ({ where }: { where: { key: string } }) => (where.key === "default_currency" ? { value: "EUR" } : null)),
     },

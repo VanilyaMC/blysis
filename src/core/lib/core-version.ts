@@ -12,10 +12,51 @@
  * symbol changes shape or is removed - that is the signal a module's declared
  * range is meant to catch.
  *
- * 5.39.0 - the account menu draws the `navbar.userMenu` slot, under the
+ * 5.44.0 - `isPictureAddress` joins `@/core/sdk`: whether a stored string is
+ * an http(s) address or a file under the site's own `/uploads/`. A picture
+ * field that asked zod for `.url()` refused an upload and accepted any scheme;
+ * a module that checks with this requires this core. An addition.
+ *
+ * 5.43.0 - a module can review the moderation queue. The manifest gains
+ * `moderationReviewer`, and `@/core/sdk/server` gains the types it
+ * implements (`ModerationReviewer`, `ReviewItem`, `ReviewVerdict`,
+ * `ReviewCapacity`) and what its screens need from the queue:
+ * `moderationKinds`, `moderationReasons`, `readModerated` and `moderate`
+ * (with `ModerationKind`, `ModerateInput`, `ModerateResult`). A moderation
+ * setting may now be "review". `siteLanguage` answers the language the site
+ * opens in, for a job with no visitor to ask. An addition.
+ *
+ * 5.42.0 - the account menu draws the `navbar.userMenu` slot, under the
  * profile link, and hands what fills it `close`, which shuts the menu. A
  * module that keeps a row about the account there requires this core: on an
  * older one the row has nowhere to be drawn.
+ *
+ * 5.41.0 - a `SettingsForm` text field can carry `suggestions`, values it
+ * offers without limiting the answer to them, so a provider screen can list
+ * the models its vendor reported while still taking one released since.
+ * An addition.
+ *
+ * 5.40.0 - a module can ask an AI model. `@/core/sdk/server` gains
+ * `generateStructured`, which takes a Zod schema and answers with a value of
+ * its type or throws `AiError` (and the types `AiProvider`, `AiRequest`,
+ * `AiResult`, `AiTier`, `AiErrorKind`, `GenerateOptions`, `UntrustedText`).
+ * A provider is a module declared under the new manifest key `aiProvider`,
+ * the way a mail transport is, and `@/core/sdk` gains `aiProviders` and
+ * `ACTIVE_AI_PROVIDER_KEY` for its own settings screen. A module that calls
+ * a model names what it sends under the new key `aiPurposes`, which the AI
+ * screen lists. All additions.
+ *
+ * 5.39.0 - `moderationStateFor` joins `@/core/sdk/server`. Whether what a
+ * person wrote is published or waits for a moderator was four copies of one
+ * function in three modules, held equal by a gate; a third mode was about to
+ * be added and every copy would have needed it. A module asks core now, with
+ * the `settingKey` its `moderationProviders` entry names. The same release
+ * gives a moderation provider two optional members, `listRejected` (the
+ * queue's Rejected view) and `read` (an item whole, with its author, for the
+ * author's own page), lets `bulkUpdate` take `PENDING`, and has core fire
+ * `moderation.item.rejected` and `moderation.item.restored` for the author of
+ * a decided item. All additions: a provider written against 5.38.0 still
+ * lists, approves and rejects.
  *
  * 5.38.0 - `FooterSocialLink` carries a `label`, and its `name` may be
  * `tiktok`. The site's social links became settings, one per network, and a
@@ -53,21 +94,7 @@
  * the reader's text. `readSettingStrings` reads such a value as its
  * original. Additive.
  *
- * 5.35.0 - a module can show a member the sign-in methods they connected.
- * `signInMethodsOf` joins `@/core/sdk/server`, the methods without a token
- * column; `ProviderMark` and `providerLabel` join `@/core/sdk/ui` for a
- * provider's mark and name; and `SIGN_IN_METHODS_SECTION` joins `@/core/sdk`,
- * the account page section that manages them. Sign-in methods are core's and
- * core cannot answer a module's hook, so a module that lists a member's
- * accounts asks instead. Additive.
- *
- * 5.34.0 - a site can choose the currency a new visitor reads. `useSiteCurrency`
- * gains `setDefaultDisplay`, held for the page and never stored, which a
- * visitor's own `setDisplay` choice overrides, and `chosen`, which says
- * whether what is shown is that choice. `setDisplay(null)` clears the choice,
- * which on a site with no default is the base as before. Additive.
- *
- * 5.33.0 - a member's face can come from a picture service. A module
+ * 5.35.0 - a member's face can come from a picture service. A module
  * declares `avatarProviders` in its manifest, each an https address with
  * `{name}` and `{size}` whose host is in its `csp["img-src"]`; the operator
  * picks one beside the member picture setting, and `MemberAvatar` draws a
@@ -75,6 +102,20 @@
  * are off, from it by username, falling back to initials when it does not
  * load. `MemberAvatar` is now a client component; its props are unchanged.
  * Additive.
+ *
+ * 5.34.0 - a module can show a member the sign-in methods they connected.
+ * `signInMethodsOf` joins `@/core/sdk/server`, the methods without a token
+ * column; `ProviderMark` and `providerLabel` join `@/core/sdk/ui` for a
+ * provider's mark and name; and `SIGN_IN_METHODS_SECTION` joins `@/core/sdk`,
+ * the account page section that manages them. Sign-in methods are core's and
+ * core cannot answer a module's hook, so a module that lists a member's
+ * accounts asks instead. Additive.
+ *
+ * 5.33.0 - a site can choose the currency a new visitor reads. `useSiteCurrency`
+ * gains `setDefaultDisplay`, held for the page and never stored, which a
+ * visitor's own `setDisplay` choice overrides, and `chosen`, which says
+ * whether what is shown is that choice. `setDisplay(null)` clears the choice,
+ * which on a site with no default is the base as before. Additive.
  *
  * 5.32.0 - a theme can ask whether a slot will be drawn into.
  * `useSlotHasContent` from `@/core/sdk/layout` answers from the registry,
@@ -792,4 +833,4 @@
  * installs, and a module that declared none had no range for a major to
  * protect.
  */
-export const CORE_API_VERSION = "5.39.0";
+export const CORE_API_VERSION = "5.44.0";

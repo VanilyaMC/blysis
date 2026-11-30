@@ -13,8 +13,8 @@ import { claimStock, stockClaims } from "./stock";
 import { countSales } from "./popularity";
 import { chestFieldsFor, recordedVariables } from "./chest";
 import { deliverProduct } from "./delivery";
-import { waitsInChest } from "./delivery-mode";
 import { issueThankYouCoupon, readThankYouSettings } from "./thank-you-coupon";
+import { waitsInChest } from "./delivery-mode";
 import { snapshotIn, unitsDelivered } from "./variants";
 
 /** Thrown inside the transaction, so the debit rolls back with it. */
@@ -233,6 +233,7 @@ export async function deliverPaidOrder(
                 playerId: player.id,
                 userId: player.userId,
                 productName: line.name,
+                variantLabel: variant?.label ?? null,
                 commands: commands.map((c) => ({ command: c.command, serverId: c.serverId, target: c.target, whenOnline: c.whenOnline })),
                 quantity: unitsDelivered(line.quantity, variant),
                 variables,
