@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
-  "updated": "2026-12-04",
-  "updatedAt": "2026-12-04T10:06:29Z",
+  "updated": "2026-12-05",
+  "updatedAt": "2026-12-05T11:08:31Z",
   "modules": [
     {
       "id": "ai-moderation",
@@ -6836,13 +6836,13 @@
           "description": "完整的电商功能，包括商品、分类、购物车和订单"
         }
       },
-      "version": "2.69.1",
+      "version": "2.70.0",
       "coreVersion": "^5.44.0",
       "author": "Blysis Team",
       "icon": "ShoppingBag",
       "category": "commerce",
       "verified": true,
-      "updatedAt": "2026-12-04T10:06:29Z",
+      "updatedAt": "2026-12-05T11:08:31Z",
       "screenshots": [],
       "tags": [
         "commerce"
@@ -6905,8 +6905,8 @@
       },
       "stats": {
         "publicRoutes": 6,
-        "adminRoutes": 19,
-        "apiRoutes": 59,
+        "adminRoutes": 20,
+        "apiRoutes": 60,
         "widgets": 6
       }
     },
