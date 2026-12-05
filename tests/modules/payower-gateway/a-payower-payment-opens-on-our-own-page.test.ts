@@ -24,7 +24,15 @@ const filters = vi.fn(async (name: string, initial: unknown) =>
 );
 const payower = vi.fn();
 
+let address: string | null = "203.0.113.9";
+vi.mock("next/headers", () => ({
+    headers: async () => {
+        if (address === null) throw new Error("no request");
+        return new Headers({ "x-forwarded-for": address });
+    },
+}));
 vi.mock("@/core/sdk/server", () => ({
+    getClientIP: (headers: Headers) => headers.get("x-forwarded-for") ?? "unknown",
     log: { error: vi.fn(), warn: vi.fn(), info: vi.fn(), debug: vi.fn() },
     readSettingStrings: async () => settings,
     isAdmin: async (id: string) => admins.has(id),
@@ -75,6 +83,7 @@ const tryCard = (id: string, card: string) =>
 beforeEach(() => {
     rows.length = 0;
     viewer = "user_1";
+    address = "203.0.113.9";
     admins.clear();
     for (const key of Object.keys(settings)) delete settings[key];
     Object.assign(settings, { payower_secret_key: "pw_sk_live_x", payower_webhook_secret: "whsec" });
@@ -123,6 +132,30 @@ describe("a checkout that picks Payower", () => {
         expect(result.handled).toBe(true);
         expect(result.redirectUrl).toBeNull();
         expect(result.error).toBeTruthy();
+    });
+
+    it("writes who is paying and from where on the intent, because Payower sees only this server", async () => {
+        payower.mockResolvedValueOnce(answer(200, intent));
+        await open();
+        expect(sent().metadata).toEqual({ reference: "order_abc", kind: "order", user_id: "user_1", buyer_ip: "203.0.113.9" });
+    });
+
+    it("opens the payment without an address when no request says one", async () => {
+        address = null;
+        payower.mockResolvedValueOnce(answer(200, intent));
+        const result = await open();
+        expect(sent().metadata).toEqual({ reference: "order_abc", kind: "order", user_id: "user_1" });
+        expect(result.reference).toBe("pi_1");
+    });
+
+    it("tells a buyer Payower will not serve to pay another way, not to try again", async () => {
+        payower.mockResolvedValueOnce(answer(403, { error: { message: "Could not create the payment intent." } }));
+        const refused = await open();
+        payower.mockResolvedValueOnce(answer(500, {}));
+        const broken = await open();
+        expect(refused).toMatchObject({ handled: true, redirectUrl: null });
+        expect(refused.error).toMatch(/another way/);
+        expect(broken.error).toMatch(/Try again/);
     });
 
     it("does not charge once for something sold as a plan", async () => {
