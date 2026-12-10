@@ -33,7 +33,8 @@ function number(value: unknown): number {
 export async function GET(request: NextRequest) {
     const session = await auth();
     if (!session?.user?.id) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-    if (!(await hasPermission(session.user.id, "store.manage"))) {
+    // The money the shop took, held apart from the catalogue `store.manage` opens.
+    if (!(await hasPermission(session.user.id, "store.payments"))) {
         return NextResponse.json({ error: "Forbidden" }, { status: 403 });
     }
 

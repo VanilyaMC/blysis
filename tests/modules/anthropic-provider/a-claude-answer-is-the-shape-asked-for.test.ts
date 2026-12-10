@@ -78,6 +78,10 @@ async function kindOf(promise: Promise<unknown>): Promise<string> {
 }
 
 beforeEach(() => {
+    // The SDK takes its address from the environment, and a developer whose
+    // shell points it at a local stand-in would otherwise see every request
+    // leave for that address instead of Anthropic's.
+    vi.stubEnv("ANTHROPIC_BASE_URL", undefined);
     settings = { anthropic_api_key: KEY };
     sent.length = 0;
     reply = () => message('{"verdict":"approve","note":"fine"}');
@@ -95,6 +99,7 @@ beforeEach(() => {
 
 afterEach(() => {
     vi.unstubAllGlobals();
+    vi.unstubAllEnvs();
 });
 
 describe("whether Claude can answer", () => {
