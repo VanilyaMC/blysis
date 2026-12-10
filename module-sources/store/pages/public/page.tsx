@@ -150,7 +150,16 @@ export default async function StorePage({ searchParams }: PageProps) {
     return (
         <ArrangedPage
             page="store.shelf"
-            frame={{ title: chosen?.name ?? t("title") }}
+            // The header's crumb trail. Without it a theme's header read
+            // "Home / <section>", with no step to the shop or to the section
+            // a shelf sits in.
+            frame={{
+                title: chosen?.name ?? t("title"),
+                trail: [
+                    { label: t("title"), href: "/store" },
+                    ...(parent ? [{ label: parent.name, href: storeHref({ category: parent.slug }) }] : []),
+                ],
+            }}
             blocks={{
                 crumbs: () => (
                     <nav aria-label={t("title")} className="text-sm text-muted-foreground flex items-center gap-2">

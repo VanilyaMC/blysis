@@ -46,7 +46,12 @@ function drawArranged(module: string, manifest: Parameters<typeof pagesOf>[1], t
             {blocks[instance.block.entryId]?.({ settings: instance.settings, width: instance.width })}
         </div>
     ));
-    return <main><h1>{frame.title}</h1>{frame.description ? <p data-frame-description="">{frame.description}</p> : null}{children}{drawn}</main>;
+    // The header's trail as the frame would draw it, so a page can be held
+    // to the way back it hands the header.
+    const trail = frame.trail?.length ? (
+        <div data-frame-trail="">{frame.trail.map((crumb) => <a key={crumb.href} href={crumb.href}>{crumb.label}</a>)}</div>
+    ) : null;
+    return <main>{trail}<h1>{frame.title}</h1>{frame.description ? <p data-frame-description="">{frame.description}</p> : null}{children}{drawn}</main>;
 }
 
 export function arrangedPageStub(module: string, manifest: Parameters<typeof pagesOf>[1], themeLayouts: Record<string, LayoutDocument> = {}) {

@@ -74,7 +74,13 @@ export default async function ProductPage({ params }: PageProps) {
     return (
         <ArrangedPage
             page="store.product"
-            frame={{ title: product.name, trail: [{ label: t("title"), href: "/store" }] }}
+            frame={{
+                title: product.name,
+                trail: [
+                    { label: t("title"), href: "/store" },
+                    ...(product.category ? [{ label: product.category.name, href: storeHref({ category: product.category.slug }) }] : []),
+                ],
+            }}
             // The box beside the pictures is the product's, not a sidebar's
             // widget, and follows the reader down the column it stands in.
             sidebar={false}

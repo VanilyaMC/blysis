@@ -102,6 +102,17 @@ describe("a product page can lead with the way back", () => {
         expect(links).toEqual(["/store"]);
     });
 
+    // The header named the shop and skipped the product's section, so the
+    // way back from a product led past the shelf it came from.
+    it("hands the header the shop and the product's section", async () => {
+        arranged.layouts = {};
+        product.category = { id: "c1", name: "Ranks", slug: "ranks" };
+        render(await serverTree(page()));
+
+        const header = [...document.querySelectorAll("[data-frame-trail] a")].map((a) => [a.textContent, a.getAttribute("href")]);
+        expect(header).toEqual([[MESSAGES.store.title, "/store"], ["Ranks", "/store?category=ranks"]]);
+    });
+
     it("is not drawn where the header already carries the trail", async () => {
         arranged.layouts = {};
         render(await serverTree(page()));
