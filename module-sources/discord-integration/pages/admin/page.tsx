@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { useState } from "react";
 import { Link } from "@/core/sdk/navigation";
-import { Button, Card, CardContent, Input, Label, LoadFailed, NativeSelect, buttonClassName } from "@/core/sdk/ui";
+import { Button, Card, CardContent, Input, Label, LoadFailed, NativeSelect, UrlOrFile, buttonClassName } from "@/core/sdk/ui";
 import { ArrowLeft, Loader2, Check, Send } from "lucide-react";
 import { AdminPageHeader, useSettingsLoad } from "@/core/sdk/admin";
 
@@ -62,6 +62,8 @@ export default function DiscordSettingsPage() {
     const [error, setError] = useState<string | null>(null);
 
     const [webhooks, setWebhooks] = useState<Record<string, string>>({});
+    const [name, setName] = useState("");
+    const [avatar, setAvatar] = useState("");
     // Kept apart from the webhooks: a role picked with no id typed yet is a
     // choice in progress, not "nobody", and must not snap back to it.
     const [mentions, setMentions] = useState<Record<string, { kind: MentionKind; role: string }>>({});
@@ -74,6 +76,8 @@ export default function DiscordSettingsPage() {
             wh[event.key] = (s[event.key] as string) || "";
         }
         setWebhooks(wh);
+        setName(typeof s.discord_webhook_name === "string" ? s.discord_webhook_name : "");
+        setAvatar(typeof s.discord_webhook_avatar === "string" ? s.discord_webhook_avatar : "");
         const mn: Record<string, { kind: MentionKind; role: string }> = {};
         for (const key of mentionKeys) {
             const value = typeof s[key] === "string" ? (s[key] as string).trim() : "";
@@ -104,7 +108,12 @@ export default function DiscordSettingsPage() {
             const res = await fetch("/api/v1/settings", {
                 method: "PATCH",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ ...webhooks, ...mentionSettings() }),
+                body: JSON.stringify({
+                    ...webhooks,
+                    ...mentionSettings(),
+                    discord_webhook_name: name,
+                    discord_webhook_avatar: avatar,
+                }),
             });
 
             if (!res.ok) {
@@ -130,7 +139,9 @@ export default function DiscordSettingsPage() {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
-                    username: "Blysis",
+                    ...(name ? { username: name } : {}),
+                    // An uploaded picture is a path here; Discord fetches only a full address.
+                    ...(avatar ? { avatar_url: new URL(avatar, window.location.origin).href } : {}),
                     embeds: [{
                         title: "Test Notification",
                         description: "This is a test webhook from Blysis. If you see this, your webhook is configured correctly!",
@@ -200,6 +211,35 @@ export default function DiscordSettingsPage() {
             )}
 
             <form id={FORM_ID} onSubmit={handleSave}>
+                <Card className="mb-4">
+                    <CardContent className="p-4">
+                        <Label className="font-medium">{t("adm_identityTitle")}</Label>
+                        <p className="text-xs text-muted-foreground mb-2">{t("adm_identitySubtitle")}</p>
+                        <div className="space-y-4">
+                            <div>
+                                <Label htmlFor="discord-webhook-name">{t("adm_identityName")}</Label>
+                                <p className="text-xs text-muted-foreground mb-2">{t("adm_identityNameDesc")}</p>
+                                <Input
+                                    id="discord-webhook-name"
+                                    value={name}
+                                    maxLength={32}
+                                    onChange={(event) => setName(event.target.value)}
+                                />
+                            </div>
+                            <div>
+                                <UrlOrFile
+                                    id="discord-webhook-avatar"
+                                    label={t("adm_identityAvatar")}
+                                    value={avatar}
+                                    onChange={setAvatar}
+                                    accept="image/*"
+                                    placeholder="https://example.com/logo.png"
+                                />
+                                <p className="text-xs text-muted-foreground mt-1">{t("adm_identityAvatarDesc")}</p>
+                            </div>
+                        </div>
+                    </CardContent>
+                </Card>
                 <div className="space-y-4">
                     {webhookEvents.map((event) => (
                         <Card key={event.key}>

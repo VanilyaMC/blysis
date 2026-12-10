@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "updated": "2026-12-10",
-  "updatedAt": "2026-12-10T07:10:00Z",
+  "updatedAt": "2026-12-10T08:57:58Z",
   "modules": [
     {
       "id": "ai-moderation",
@@ -687,13 +687,13 @@
           "description": "版本说明与更新历史"
         }
       },
-      "version": "1.14.0",
+      "version": "1.13.0",
       "coreVersion": "^5.34.0",
       "author": "Blysis",
       "icon": "History",
       "category": "community",
       "verified": true,
-      "updatedAt": "2026-11-30T09:44:13Z",
+      "updatedAt": "2026-12-10T08:57:58Z",
       "screenshots": [],
       "tags": [
         "community"
@@ -1329,7 +1329,7 @@
       "icon": "Coins",
       "category": "commerce",
       "verified": true,
-      "updatedAt": "2026-11-30T09:44:13Z",
+      "updatedAt": "2026-12-10T08:55:58Z",
       "screenshots": [],
       "tags": [
         "commerce"
@@ -1646,7 +1646,7 @@
       "icon": "FileEdit",
       "category": "content",
       "verified": true,
-      "updatedAt": "2026-12-10T07:10:00Z",
+      "updatedAt": "2026-12-10T08:55:58Z",
       "screenshots": [],
       "tags": [
         "content"
@@ -1871,13 +1871,13 @@
           "description": "Discord Webhook 通知和设置"
         }
       },
-      "version": "1.9.1",
+      "version": "1.10.1",
       "coreVersion": "^5.0.0",
       "author": "Blysis",
       "icon": "MessageSquare",
       "category": "integration",
       "verified": true,
-      "updatedAt": "2026-11-30T09:44:13Z",
+      "updatedAt": "2026-12-01T15:10:30Z",
       "screenshots": [],
       "tags": [
         "integration"
@@ -4318,7 +4318,7 @@
       "icon": "Gavel",
       "category": "gaming",
       "verified": true,
-      "updatedAt": "2026-12-03T23:50:21Z",
+      "updatedAt": "2026-12-10T08:55:58Z",
       "screenshots": [],
       "tags": [
         "gaming"
@@ -5112,7 +5112,7 @@
       "icon": "CreditCard",
       "category": "commerce",
       "verified": true,
-      "updatedAt": "2026-12-05T18:11:08Z",
+      "updatedAt": "2026-12-10T08:55:58Z",
       "screenshots": [],
       "tags": [
         "commerce"
@@ -5443,7 +5443,7 @@
       "icon": "CreditCard",
       "category": "commerce",
       "verified": true,
-      "updatedAt": "2026-12-01T00:41:38Z",
+      "updatedAt": "2026-12-01T15:04:29Z",
       "screenshots": [],
       "tags": [
         "commerce"
@@ -5920,7 +5920,7 @@
       "icon": "UserPlus",
       "category": "community",
       "verified": true,
-      "updatedAt": "2026-11-30T09:44:13Z",
+      "updatedAt": "2026-12-10T08:55:58Z",
       "screenshots": [],
       "tags": [
         "community"
@@ -6386,7 +6386,7 @@
       "icon": "Import",
       "category": "management",
       "verified": true,
-      "updatedAt": "2026-12-02T22:30:24Z",
+      "updatedAt": "2026-12-01T07:59:58Z",
       "screenshots": [],
       "tags": [
         "management"
@@ -6692,7 +6692,7 @@
       "icon": "Users",
       "category": "management",
       "verified": true,
-      "updatedAt": "2026-11-30T10:04:15Z",
+      "updatedAt": "2026-12-10T08:55:58Z",
       "screenshots": [],
       "tags": [
         "management"
@@ -6836,13 +6836,13 @@
           "description": "完整的电商功能，包括商品、分类、购物车和订单"
         }
       },
-      "version": "2.71.0",
+      "version": "2.58.0",
       "coreVersion": "^5.44.0",
       "author": "Blysis Team",
       "icon": "ShoppingBag",
       "category": "commerce",
       "verified": true,
-      "updatedAt": "2026-12-10T07:10:00Z",
+      "updatedAt": "2026-12-10T08:55:58Z",
       "screenshots": [],
       "tags": [
         "commerce"
@@ -7208,7 +7208,7 @@
       "icon": "Percent",
       "category": "commerce",
       "verified": true,
-      "updatedAt": "2026-12-03T16:32:55Z",
+      "updatedAt": "2026-12-10T08:55:58Z",
       "screenshots": [],
       "tags": [
         "commerce"
@@ -7994,7 +7994,7 @@
       "icon": "Dices",
       "category": "commerce",
       "verified": true,
-      "updatedAt": "2026-11-30T09:44:13Z",
+      "updatedAt": "2026-12-10T08:55:58Z",
       "screenshots": [],
       "tags": [
         "commerce"
